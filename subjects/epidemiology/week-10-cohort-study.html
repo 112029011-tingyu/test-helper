@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>流行病學 Week 10 世代研究法｜課程複習講義</title>
+  <link rel="stylesheet" href="../../css/notes.css">
+</head>
+<body>
+  <div class="note-shell">
+
+    <aside class="toc" aria-label="章節目錄">
+      <div class="toc-head">
+        <a class="toc-back" href="../../index.html">← 返回目錄</a>
+        <p class="toc-course">流行病學・Week 10</p>
+      </div>
+      <div class="toc-actions">
+        <button id="toggle-all-details" class="btn-toggle" type="button" aria-expanded="false">全部展開細節</button>
+      </div>
+      <p class="toc-title">章節目錄</p>
+      <ul class="toc-list">
+        <li><a href="#sec-goals">本週學習目標</a></li>
+        <li><a href="#sec-types">一、世代研究法種類：同期與非同期</a></li>
+        <li><a href="#sec-setup">二、研究世代建立、選樣與追蹤偏差</a></li>
+        <li><a href="#sec-metrics">三、相關指標計算與信賴區間</a></li>
+        <li><a href="#sec-confounding">四、控制干擾因子的六大方法</a></li>
+        <li><a href="#sec-pros-cons">五、世代研究法之優缺點</a></li>
+        <li><a href="#sec-glossary">術語表</a></li>
+        <li><a href="#sec-must-know">考前必背</a></li>
+        <li><a href="#sec-quiz">自我測驗</a></li>
+      </ul>
+    </aside>
+
+    <main class="note-main">
+      <header class="note-header">
+        <div class="titles">
+          <p class="eyebrow">Epidemiology・Week 10</p>
+          <h1>Week 10:世代研究法 (Cohort Study)</h1>
+          <p class="sub">同期與非同期追蹤設計、世代選樣與追蹤偏差、RR/AR/PAR/SMR 計算與干擾因子控制</p>
+          <p class="meta">授課教師：公共衛生學系 王姿乃教授（公衛系三年級）・個人學習筆記，非官方教材</p>
+        </div>
+        <p class="course">流行病學 (Epidemiology)</p>
+      </header>
+
+      <!-- 學習目標 -->
+      <section class="section" id="sec-goals">
+        <div class="section-head">
+          <h2>本週學習目標</h2>
+          <span class="badge-source">原 PPT p.1–2</span>
+        </div>
+        <ul>
+          <li><strong>13-1 世代研究法種類</strong>：區分同期追蹤法與非同期（歷史性／回溯性）追蹤法。</li>
+          <li><strong>13-2 世代研究法之建立</strong>：掌握研究世代與對照世代選樣、基線資料建立、追蹤方法與暴露改變／漏失偏差。</li>
+          <li><strong>13-3 相關指標之計算</strong>：熟練 <code>RR</code>、<code>AR</code>、<code>AR%</code>、<code>PAR</code>、<code>PARP</code>、<code>SMR</code> 與 95% 信賴區間計算。</li>
+          <li><strong>13-4 控制干擾因子方法</strong>：比較設計階段（事前）與分析階段（事後）共六種控制方法與優缺點。</li>
+          <li><strong>13-5 世代研究法之優缺點</strong>：理解因果時序優勢與適用限制。</li>
+        </ul>
+      </section>
+
+      <!-- 一、種類 -->
+      <section class="section" id="sec-types">
+        <div class="section-head">
+          <h2>一、世代研究法定義與種類：同期與非同期</h2>
+          <span class="badge-source">原 PPT p.3–12</span>
+        </div>
+
+        <ul>
+          <li><strong>核心定義</strong>：先找一群<strong>健康</strong>（未患目標疾病）的人，依其<strong>暴露</strong>（如抽菸、喝酒）有無或程度分組觀察，一直追蹤到足夠的病例（如肺癌、肝癌）發生後，再進行統計、分析與解釋（p.3）。</li>
+          <li><strong>分析核心問題</strong>：比較暴露組發病率 <code>(D/E)</code> 是否大於未暴露組發病率 <code>(D/Ē)</code>，據此計算相差危險性 (<code>AR</code>) 與相對危險性 (<code>RR</code>)（p.7）。</li>
+        </ul>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 640 220" role="img" aria-label="因果型研究設計分類樹圖">
+            <defs>
+              <marker id="ah-epi-tree" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <rect class="b" x="10" y="95" width="95" height="34" rx="4"/>
+            <text x="57.5" y="116" text-anchor="middle">因果型研究</text>
+
+            <rect class="b" x="145" y="50" width="95" height="34" rx="4"/>
+            <text x="192.5" y="71" text-anchor="middle">追蹤研究法</text>
+            <rect class="b" x="145" y="145" width="115" height="34" rx="4"/>
+            <text x="202.5" y="166" text-anchor="middle">病例對照研究法</text>
+
+            <rect class="b" x="285" y="30" width="95" height="34" rx="4"/>
+            <text x="332.5" y="51" text-anchor="middle">實驗型研究</text>
+            <rect class="b hl" x="285" y="100" width="95" height="34" rx="4"/>
+            <text x="332.5" y="121" text-anchor="middle">觀察型研究</text>
+
+            <rect class="b" x="425" y="8" width="195" height="24" rx="4"/>
+            <text class="s" x="522.5" y="24" text-anchor="middle">臨床試驗（對象：病人）</text>
+            <rect class="b" x="425" y="36" width="195" height="24" rx="4"/>
+            <text class="s" x="522.5" y="52" text-anchor="middle">現場試驗（Field trial）</text>
+            <rect class="b" x="425" y="64" width="195" height="24" rx="4"/>
+            <text class="s" x="522.5" y="80" text-anchor="middle">社區介入試驗（某社區所有人）</text>
+
+            <rect class="b hl" x="425" y="100" width="90" height="34" rx="4"/>
+            <text x="470" y="121" text-anchor="middle">世代研究</text>
+
+            <rect class="b c0" x="550" y="94" width="76" height="24" rx="4"/>
+            <text class="s" x="588" y="110" text-anchor="middle">同期</text>
+            <rect class="b c0" x="550" y="124" width="76" height="24" rx="4"/>
+            <text class="s" x="588" y="140" text-anchor="middle">非同期</text>
+
+            <path class="a" d="M105 112 L125 112 L125 67 L143 67" marker-end="url(#ah-epi-tree)"/>
+            <path class="a" d="M125 112 L125 162 L143 162" marker-end="url(#ah-epi-tree)"/>
+            <path class="a" d="M240 67 L262 67 L262 47 L283 47" marker-end="url(#ah-epi-tree)"/>
+            <path class="a" d="M262 67 L262 117 L283 117" marker-end="url(#ah-epi-tree)"/>
+            <path class="a" d="M380 47 L402 47 L402 20 L423 20" marker-end="url(#ah-epi-tree)"/>
+            <line class="a" x1="402" y1="47" x2="423" y2="47" marker-end="url(#ah-epi-tree)"/>
+            <path class="a" d="M402 47 L402 76 L423 76" marker-end="url(#ah-epi-tree)"/>
+            <line class="a" x1="380" y1="117" x2="423" y2="117" marker-end="url(#ah-epi-tree)"/>
+            <path class="a" d="M515 117 L532 117 L532 106 L548 106" marker-end="url(#ah-epi-tree)"/>
+            <path class="a" d="M532 117 L532 136 L548 136" marker-end="url(#ah-epi-tree)"/>
+          </svg>
+          <figcaption>圖 1：流行病學因果型研究設計分類樹（示意圖，依原 PPT p.3 重繪）</figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>比較項目</th><th>1. 同期追蹤法 (Concurrent cohort)</th><th>2. 非同期／歷史性／回溯性追蹤法 (Retrospective / Historical cohort)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>研究起點（現在）</th>
+                <td>從<strong>現在</strong>找一群健康人（<code>C̄</code>），依暴露分組（<code>E C̄</code> vs <code>Ē C̄</code>）</td>
+                <td>在<strong>現在</strong>回溯<strong>過去</strong>的歷史暴露紀錄，先在過去時間點建立暴露與非暴露健康世代</td>
+              </tr>
+              <tr>
+                <th>追蹤方向</th>
+                <td>現在 → 未來（追蹤一段時間至足夠新病例 <code>D</code> 發生）</td>
+                <td>分析「過去 → 現在」已發生的新病例，且可繼續追蹤「現在 → 未來」</td>
+              </tr>
+              <tr>
+                <th>能否求發生率</th>
+                <td>可以求得發生率</td>
+                <td>可以求得發生率（且可算 <code>RR</code> 或 <code>SMR</code>）</td>
+              </tr>
+              <tr>
+                <th>時間、經費與限制</th>
+                <td>誘導期 (induction time) 長時費時費錢；部分暴露（如高劑量毒物）可能有研究道德問題</td>
+                <td>可大幅減少追蹤時間與經費，並解決誘導期長與道德問題；<strong>先決條件是必須有歷史暴露資料</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 640 245" role="img" aria-label="同期與非同期世代研究法時間軸對比示意圖">
+            <defs>
+              <marker id="ah-epi-time" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <text x="115" y="18" text-anchor="middle" font-weight="600">過去</text>
+            <text x="340" y="18" text-anchor="middle" font-weight="600">現在（研究開始）</text>
+            <text x="560" y="18" text-anchor="middle" font-weight="600">未來</text>
+            <line class="a" x1="340" y1="24" x2="340" y2="232" stroke-dasharray="4 3"/>
+
+            <!-- 同期追蹤 -->
+            <text class="s" x="10" y="45">（1）同期追蹤法</text>
+            <rect class="b c0" x="285" y="54" width="110" height="44" rx="4"/>
+            <text class="s" x="340" y="72" text-anchor="middle">排除已有病例 C</text>
+            <text class="s" x="340" y="88" text-anchor="middle">健康者依 E / Ē 分組</text>
+            <line class="a" x1="395" y1="76" x2="486" y2="76" marker-end="url(#ah-epi-time)"/>
+            <text class="s" x="440" y="68" text-anchor="middle">Follow up</text>
+            <rect class="b hl" x="490" y="54" width="138" height="44" rx="4"/>
+            <text class="s" x="559" y="72" text-anchor="middle">追蹤新病例發生</text>
+            <text class="s" x="559" y="88" text-anchor="middle">ED, ED̄ vs ĒD, ĒD̄</text>
+
+            <!-- 非同期追蹤 -->
+            <text class="s" x="10" y="130">（2）非同期／歷史性追蹤法</text>
+            <rect class="b c1" x="285" y="142" width="110" height="40" rx="4"/>
+            <text class="s" x="340" y="159" text-anchor="middle">現在尋求危險因子</text>
+            <text class="s" x="340" y="174" text-anchor="middle">（決定追蹤標的）</text>
+            <line class="a" x1="285" y1="162" x2="184" y2="162" marker-end="url(#ah-epi-time)"/>
+            <text class="s" x="235" y="153" text-anchor="middle">回溯過去暴露</text>
+            <rect class="b c0" x="50" y="142" width="130" height="40" rx="4"/>
+            <text class="s" x="115" y="159" text-anchor="middle">過去建立健康世代</text>
+            <text class="s" x="115" y="174" text-anchor="middle">E C̄ vs Ē C̄</text>
+            <path class="a" d="M115 182 L115 212 L486 212" marker-end="url(#ah-epi-time)"/>
+            <text class="s" x="300" y="204" text-anchor="middle">追蹤暴露後之新病例（過去→現在→未來）</text>
+            <rect class="b hl" x="490" y="190" width="138" height="40" rx="4"/>
+            <text class="s" x="559" y="207" text-anchor="middle">彙整新病例與未發病</text>
+            <text class="s" x="559" y="222" text-anchor="middle">ED, ED̄ vs ĒD, ĒD̄</text>
+          </svg>
+          <figcaption>圖 2：同期追蹤法與非同期追蹤法時間軸對照（示意圖，依原 PPT p.5–6 重繪）</figcaption>
+        </figure>
+
+        <details class="detail-box">
+          <summary>展開細節：歷史性追蹤法適用時機、對照組選擇與兩大講義範例（p.8–12）</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>時序性要求 (p.8)</strong>：即使是在研究開始前已發生的事件，暴露與疾病在真實時間軸上仍須符合<strong>時序性</strong>（先暴露、後發病）與合理的 <strong>induction time（誘導期）</strong>。追蹤期間可完全在過去結束，也可延續至現在或未來。</li>
+              <li><strong>常用資料來源與時機 (p.9)</strong>：
+                <ul>
+                  <li><strong>職業流行病學</strong>（薪資紀錄 payroll record、醫療紀錄 medical record 可取得）：例如 <strong>RCA 事件</strong>。</li>
+                  <li>既有登記檔：出生證明 (birth certificate)、產前紀錄 (prenatal record)、學童健康檢查、軍隊資料 (army data)。</li>
+                  <li>重大事件追蹤：原子彈爆炸倖存者及其後代（持續追蹤中）。</li>
+                </ul>
+              </li>
+              <li><strong>暴露組與對照組設定 (p.10)</strong>：暴露組常取自職業工人登記資料；對照組不易尋找適當非暴露人群時，可用<strong>全國總人口</strong>或<strong>該地總人口</strong>作為外部比較標準，計算 <code>RR</code> 或 <code>SMR</code>。</li>
+              <li><strong>範例 1：輸精管結紮與攝護腺癌 (p.11)</strong>：1976 年某醫院有 14,607 位男性輸精管結紮 (vasectomy) 病歷記錄；研究者於 1989 年取得 1976 年手術資料並追蹤 1976–1989 年間病例，發現共 96 位被診斷為 prostate cancer，結果顯示 <code>RR = 1.56 (95% CI: 1.03–2.37)</code>（具統計顯著性）。</li>
+              <li><strong>範例 2：職業化學暴露與癌症死亡率 (p.12)</strong>：2000 年學者以 1961–1999 年全國化學工程師為暴露世代追蹤死因登記，觀察到 32 人死於癌症；若套用全國人口年齡別死亡率，預期死亡人數為 24.2 人，則標準化死亡比 <code>SMR = 32 / 24.2 = 1.32 = 132%</code>。</li>
+            </ul>
+          </div>
+        </details>
+
+        <aside class="ai-note">
+          <p class="ai-note-head">
+            <span class="badge-ai">AI 補充</span>
+            <span class="ai-disclaimer">以下為 AI 補充的觀念區分，非原講義內容，有疑慮請自行查證</span>
+          </p>
+          <p>考題常把<strong>「非同期（回溯性）世代研究」</strong>和<strong>「病例對照研究 (Case-control)」</strong>搞混，兩者都回頭看過去資料，但分組邏輯完全相反：<strong>非同期世代法</strong>是先回到過去依「有沒有暴露 (E vs Ē)」分組再往後看發病率，所以<strong>算得出發生率與 RR</strong>；病例對照法則是從現在的「有病 vs 沒病」倒推過去暴露史，無法直接算發生率。</p>
+        </aside>
+      </section>
+
+      <!-- 二、研究世代建立與追蹤 -->
+      <section class="section" id="sec-setup">
+        <div class="section-head">
+          <h2>二、研究世代建立、選樣與追蹤偏差</h2>
+          <span class="badge-source">原 PPT p.13–21</span>
+        </div>
+
+        <h3>1. 世代選樣與基線資料建立</h3>
+        <ul>
+          <li><strong>理想研究世代的四項特性 (p.13)</strong>：(1) 暴露經驗具相當<strong>異質性</strong>（方便比較高低或有無暴露）；(2) <strong>穩定性</strong>高、追蹤漏失機率低；(3) 能接受相當一致的<strong>醫療保健服務</strong>（避免診斷落差）；(4) <strong>合作度</strong>高、樂於參與。</li>
+          <li><strong>四種常見暴露世代 (p.14–15)</strong>：
+            <ul>
+              <li><strong>職業世代</strong>：須考慮<strong>健康工人效應 (Healthy worker effect)</strong>，且環境暴露量常隨時間變化。</li>
+              <li><strong>保險世代</strong>：保險公司通常只收體檢正常的健康良好者，此種<strong>選擇性</strong>使投保人與一般族群特性不同。</li>
+              <li><strong>社區世代</strong>：以特定地區全人口或抽樣人口組成，需考慮族群特性、研究地區特性、疾病與危險因子特性。經典例：<strong>Framingham 研究 (Dawber et al., 1951)</strong>。</li>
+              <li><strong>孕婦世代</strong>：適合研究懷孕期間暴露與先天畸形的關係，<strong>所需追蹤時間很短</strong>。</li>
+            </ul>
+          </li>
+          <li><strong>對照世代選擇 (p.16)</strong>：(1) <strong>全人口</strong>（建議使用<strong>暴露人群所在地區</strong>之人口，以提高可比較性）；(2) <strong>特別選出的對照世代</strong>（挑選其他危險因子暴露極相似的世代）。</li>
+          <li><strong>基線資料 (Baseline data) 蒐集四途徑 (p.17)</strong>：工作與就醫文書記錄、居住／工作環境暴露評估、問卷詢問或實地測量、採集生物檢體測定生物標記（涵蓋危險因子、干擾因子與修飾因子）。</li>
+        </ul>
+
+        <h3>2. 追蹤方法與偏差來源</h3>
+        <ul>
+          <li><strong>追蹤兩大任務 (p.18)</strong>：(1) 掌握研究對象危險因子、干擾因子或修飾因子的<strong>改變</strong>；(2) 觀察疾病或健康事件的發生。</li>
+          <li><strong>暴露改變的危害 (p.18–20)</strong>：若只依基線分組而不追蹤暴露改變——原暴露者停止暴露卻仍算暴露組，會<strong>低估暴露組疾病率</strong>；原未暴露者後來開始暴露卻仍算未暴露組，會<strong>高估未暴露組疾病率</strong>。兩者皆會削弱相關性，使 <strong>RR 被低估</strong>（往無相關偏移）。</li>
+          <li><strong>事件偵測與漏失偏差 (p.21)</strong>：可透過<strong>主動調查 (active survey)</strong> 與<strong>被動偵測 (passive surveillance)</strong> 追蹤，回應率若達 <strong>80%</strong> 即相當理想。<strong>追蹤漏失 (loss to follow-up) 只有同時與「暴露」及「發病」有關時，才會造成偏差</strong>；另須納入慢性病潛伏期或誘導期考量。</li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：只用基線資料導致 RR 低估的數值推導（p.18–20）</summary>
+          <div class="detail-body">
+            <p>假設真實情況下，持續暴露組發生率 <code>ID1 = 5 / (1000×10)</code>，持續未暴露組 <code>ID0 = 1 / (1000×10)</code>，真正 <code>RR = 5</code>（p.18）。</p>
+            <p>若追蹤過程中發生暴露狀態改變，但分析時仍按基線分組（p.20）：</p>
+            <div class="formula">暴露組（基線 E）：80% 維持 E、20% 轉為 Ē
+→ 觀察到的 ID1 = 0.8 × (5/1000) + 0.2 × (1/1000) = 4.2 / 1000（低估）
+
+非暴露組（基線 Ē）：10% 轉為 E、90% 維持 Ē
+→ 觀察到的 ID0 = 0.1 × (5/1000) + 0.9 × (1/1000) = 1.4 / 1000（高估）
+
+錯分後算出的 RR = 4.2 / 1.4 = 3（低估，原本應為 5）</div>
+          </div>
+        </details>
+
+        <aside class="ai-note">
+          <p class="ai-note-head">
+            <span class="badge-ai">AI 補充</span>
+            <span class="ai-disclaimer">以下為 AI 補充的名詞直覺解釋，非原講義內容，有疑慮請自行查證</span>
+          </p>
+          <p><strong>健康工人效應 (Healthy worker effect)</strong>：能夠進工廠上班的人，通常比一般社會大眾（包含病患、失能者或年長者）更健康。因此如果拿工廠員工去跟「全國總人口」比死亡率，即使該職業有危害，初期也可能因為工人底子比較健康而看起來死亡率較低，進而低估職業暴露的風險。</p>
+        </aside>
+      </section>
+
+      <!-- 三、相關指標計算 -->
+      <section class="section" id="sec-metrics">
+        <div class="section-head">
+          <h2>三、相關指標計算與 95% 信賴區間</h2>
+          <span class="badge-source">原 PPT p.22–25、34–35</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>固定世代研究 (p.22)</th><th>有暴露 (<code>E</code>)</th><th>未暴露 (<code>Ē</code>)</th><th>合計</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>有病 (<code>D</code>)</th><td><code>A</code></td><td><code>C</code></td><td><code>M₁ = A + C</code></td></tr>
+              <tr><th>沒病 (<code>D̄</code>)</th><td><code>B</code></td><td><code>D</code></td><td><code>M₀ = B + D</code></td></tr>
+              <tr><th>合計</th><td><code>N₁ = A + B</code></td><td><code>N₀ = C + D</code></td><td><code>T = N₁ + N₀</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul>
+          <li><strong>暴露組發病率</strong> <code>I_E = A / (A + B)</code>；<strong>未暴露組發病率</strong> <code>I_Ē = C / (C + D)</code>；<strong>全族群發病率</strong> <code>I_T = M₁ / T</code>（亦可用人年密度 <code>ID</code> 或累積發生率 <code>CI</code> 代入）。</li>
+          <li><strong>相對危險性 (RR; Rate Ratio / Relative Risk; CIR, IDR)</strong>：衡量暴露與疾病的<strong>病因學關聯強度</strong>。
+            <div class="formula">RR = (D/E) ÷ (D/Ē) = [A/(A+B)] ÷ [C/(C+D)] = ID_E / ID_Ē = CI_E / CI_Ē</div>
+          </li>
+          <li><strong>相差危險性 (AR; Attributable Risk; CID, IDD)</strong>：衡量暴露組比非暴露組<strong>多出來的絕對風險</strong>（超額危險性）。
+            <div class="formula">AR = (D/E) − (D/Ē) = A/(A+B) − C/(C+D) = ID_E − ID_Ē = CI_E − CI_Ē</div>
+          </li>
+          <li><strong>相差危險性百分比 / 暴露組病因比率 (AR% / AP / EF)</strong>：暴露組的發病中，有多少比例歸因於該暴露。
+            <div class="formula">AR% = (ID_E − ID_Ē) / ID_E = (CI_E − CI_Ē) / CI_E = (RR − 1) / RR</div>
+          </li>
+          <li><strong>族群相差危險性 (PAR) 與族群相差危險性百分比 (PARP / AP)</strong>：若能消除該暴露，<strong>全族群</strong>可減少多少發病率／百分比（評估公共衛生影響力）。
+            <div class="formula">PAR = ID_T − ID_Ē = CI_T − CI_Ē
+PARP = (ID_T − ID_Ē) / ID_T = (CI_T − CI_Ē) / CI_T</div>
+          </li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：四大指標之 95% 信賴區間 (95% CI) 公式（p.24）</summary>
+          <div class="detail-body">
+            <div class="formula">1. 累積發生率差 (CID = CI₁ − CI₀)：
+   95% CI = CID ± 1.96 × √[ CI₁(1 − CI₁)/n₁ + CI₀(1 − CI₀)/n₀ ]
+
+2. 發生密度差 (IDD = ID₁ − ID₀)：
+   95% CI = IDD × (1 ± 1.96 / √χ₁²)
+
+3. 累積發生率比 (CIR = CI₁ / CI₀)：
+   95% CI = CIR × exp( ± 1.96 × √[ (1 − CI₁)/(n₁ × CI₁) + (1 − CI₀)/(n₀ × CI₀) ] )
+
+4. 發生密度比 (IDR = ID₁ / ID₀)：
+   95% CI = IDR ^ (1 ± 1.96 / √χ₁²)</div>
+            <p class="meta">註：p.24 原投影片第二條印為 <code>ID*(1±1.96/√χ₁²)</code>，語意指發生密度差 <code>IDD</code>。</p>
+          </div>
+        </details>
+
+        <details class="detail-box">
+          <summary>展開細節：講義範例與作業 2 完整計算步驟（p.25、p.34–35）</summary>
+          <div class="detail-body">
+            <p><strong>【範例】喝咖啡與腎臟癌長期追蹤研究（p.25）</strong></p>
+            <p>表格資料：喝咖啡組 400 人罹腎臟癌、199,600 人未罹癌（合計 200,000）；不喝咖啡組 100 人罹腎臟癌、99,900 人未罹癌（合計 100,000）；總計 300,000 人。（註：p.25 上方題幹文字寫 20,000 與 10,000，與下方表格 200,000 與 100,000 差一個 0，計算依下方表格數字為準。）</p>
+            <ul>
+              <li>喝咖啡組發生率 = <code>400 / 200,000 = 2 / 1,000</code>；不喝咖啡組發生率 = <code>100 / 100,000 = 1 / 1,000</code></li>
+              <li><code>RR = (400 / 200,000) / (100 / 100,000) = 2</code></li>
+              <li><code>AR = 2 / 1,000 − 1 / 1,000 = 1 / 1,000</code></li>
+            </ul>
+
+            <p><strong>【作業 2】高膽固醇血症與冠心病 1 年追蹤研究（p.34–35）</strong></p>
+            <p>35 歲以上追蹤 1 年：高膽固醇世代 950 例（冠心病 <code>a = 83</code>、無 <code>b = 867</code>，發病率 <code>8.7%</code>）；正常膽固醇世代 940 例（冠心病 <code>c = 23</code>、無 <code>d = 917</code>，發病率 <code>2.5%</code>）；總計冠心病 <code>106</code>、無 <code>1,784</code>、總人數 <code>1,890</code>。</p>
+            <ul>
+              <li>1. 相對危險性：<code>RR = (83/950) / (23/940) = 3.50 (95% CI: 3.48–3.52)</code>（原 PPT p.35 數值；註：若直接用進位後發病率 <code>8.7% / 2.5% = 3.48</code>，未進位精確值約 <code>3.57</code>）</li>
+              <li>2. 相差危險性：<code>AR = 8.7% − 2.5% = 6.2%</code></li>
+              <li>3. 暴露組病因比率：<code>AP (EF) = (RR − 1) / RR = (3.50 − 1) / 3.50 ≈ 0.71 (71%)</code></li>
+              <li>4. 族群病因比率：<code>PARP = (I_T − I_0) / I_T = (106/1890 − 23/940) / (106/1890) = 56%</code></li>
+            </ul>
+          </div>
+        </details>
+
+        <aside class="ai-note">
+          <p class="ai-note-head">
+            <span class="badge-ai">AI 補充</span>
+            <span class="ai-disclaimer">以下為 AI 補充的公式推導橋接，非原講義內容，有疑慮請自行查證</span>
+          </p>
+          <p>為什麼 p.23 寫 <code>AR% = (I_E − I_Ē) / I_E</code>，而 p.35 直接代 <code>(RR − 1) / RR</code>？把分子分母同除以 <code>I_Ē</code> 即可看出兩者完全等價：<code>(I_E/I_Ē − 1) / (I_E/I_Ē) = (RR − 1) / RR</code>。考試時給各組發生率就用前式，只給 RR 就用後式。</p>
+        </aside>
+      </section>
+
+      <!-- 四、干擾因子控制 -->
+      <section class="section" id="sec-confounding">
+        <div class="section-head">
+          <h2>四、控制干擾因子 (Confounder) 的六大方法</h2>
+          <span class="badge-source">原 PPT p.26–32</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>控制階段</th><th>方法</th><th>核心作法與關鍵特色</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>研究設計時（事前）</th>
+                <td><strong>A. 隨機分派 (Randomization)</strong></td>
+                <td>僅適用於<strong>實驗型研究</strong>；唯一能同時控制<strong>已知與未知</strong>干擾因子的方法，前提是樣本數要夠大。</td>
+              </tr>
+              <tr>
+                <th>研究設計時（事前）</th>
+                <td><strong>B. 限制 (Restriction)</strong></td>
+                <td>以明確狹窄條件排除具干擾因子者；簡單便宜但會縮小樣本數，且無法評估被限制因子的影響。</td>
+              </tr>
+              <tr>
+                <th>研究設計時（事前／分析）</th>
+                <td><strong>C. 配對 (Matching)</strong></td>
+                <td>使各組干擾因子分佈一致（可用傾向分數 propensity score）；省樣本且縮短 CI，但無法評估配對變項效應且須防過度配對 (overmatching)。</td>
+              </tr>
+              <tr>
+                <th>資料分析時（事後）</th>
+                <td><strong>D. 分層 (Stratification)</strong></td>
+                <td>依干擾變項分組並用 <strong>Mantel-Haenszel analysis</strong> 合併估計；直接合理但干擾因子過多時細格樣本會不足。</td>
+              </tr>
+              <tr>
+                <th>資料分析時（事後）</th>
+                <td><strong>E. 標準化 (Standardization)</strong></td>
+                <td>分為<strong>直接法</strong>（年齡調整死亡率、SRR）與<strong>間接法</strong>（標準化死亡比 SMR）。</td>
+              </tr>
+              <tr>
+                <th>資料分析時（事後）</th>
+                <td><strong>F. 多變數模式 (Multivariate Analysis)</strong></td>
+                <td>以迴歸等數學模式同時控制多項干擾因子與連續變項；可預測個人風險，但假設前提嚴格且須慎選模式。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="detail-box">
+          <summary>展開細節：六種方法完整優缺點與限制條列（p.27–32）</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>A. Randomization (p.27)</strong>：適用於 intervention studies (Experimental Epi.)；使受試者分入實驗或對照組機率相同，消除選擇性偏差；限制為 sample size 需夠大，才能讓干擾因子均勻分佈。</li>
+              <li><strong>B. Restriction (p.28)</strong>：(1) 直接、方便、便宜、不影響效度且易分析；(2) 降低 study sample size；(3) Criteria 須明確且夠窄，否則仍有殘存干擾效應；(4) 無法得知被限制因子對整個相關的影響。</li>
+              <li><strong>C. Matching (p.29)</strong>：可用於設計與分析時（如 propensity score）。<em>優點</em>：a. 消除不可比較的 Bias；b. 所需 case 少、提高統計 efficiency（縮短 CI）。<em>缺點</em>：a. 尋找配對對照耗時耗力且會損失部分 case；b. 分析繁瑣；c. 無法評估被 match 變項影響；d. 不能控制未配對的 confounder；e. 避免 overmatching。</li>
+              <li><strong>D. Stratification (p.30)</strong>：例如探討「石綿 → 肺癌」時以年齡、性別分層。<em>優點</em>：a. 前提假設較少；b. 直接合理。<em>缺點</em>：a. 細格人口數太少導致喪失資訊；b. 分組方式不一；c. 干擾因素太多時不易解釋。</li>
+              <li><strong>E. Standardization (p.31)</strong>：直接法（Age-adjusted mortality rate, Standardized rate ratio）；間接法（Standardized mortality ratio）。</li>
+              <li><strong>F. Multivariate Analysis (p.32)</strong>：<em>優點</em>：a. 可預測個人危險性；b. 能處理連續變項並同時考慮多項暴露與干擾變項。<em>缺點</em>：a. 假設前提嚴格；b. 不易選取模式；c. 需小心選取欲評估之變項；d. 避免錯誤解釋電腦結論。</li>
+            </ul>
+          </div>
+        </details>
+
+        <aside class="ai-note">
+          <p class="ai-note-head">
+            <span class="badge-ai">AI 補充</span>
+            <span class="ai-disclaimer">以下為 AI 補充的標準化概念說明（原 PPT p.31 僅列標題），有疑慮請自行查證</span>
+          </p>
+          <p><strong>直接法 vs 間接法 (SMR) 的差異</strong>：直接法是把「研究族群各年齡別死亡率」套用到「標準人口年齡結構」上，算出調整後死亡率（需要研究族群各年齡層都有穩定死亡率）；間接法（SMR）則是反過來，當研究族群某幾層人數太少時，把「標準人口各年齡別死亡率」乘以「研究族群各年齡人數」算出預期死亡數，再用 <code>觀察死亡數 / 預期死亡數</code> 求得。</p>
+        </aside>
+      </section>
+
+      <!-- 五、優缺點 -->
+      <section class="section" id="sec-pros-cons">
+        <div class="section-head">
+          <h2>五、世代追蹤研究之優缺點</h2>
+          <span class="badge-source">原 PPT p.33</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>優點 (Advantages)</th><th>缺點 (Disadvantages)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <ul>
+                    <li><strong>a. 可以辨證因果</strong>（時序性清楚，先暴露後發病）</li>
+                    <li><strong>b. 可評估疾病危險性</strong>，直接計算<strong>發病率</strong>及<strong>相對危險性 (RR)</strong></li>
+                    <li><strong>c. 可減少訊息偏差</strong>，也不會有<strong>回憶偏差</strong></li>
+                    <li><strong>d. 可同時探討多種疾病</strong>（單一暴露對應多個結果）</li>
+                  </ul>
+                </td>
+                <td>
+                  <ul>
+                    <li><strong>a. 費時、費錢</strong>（特別是同期追蹤法）</li>
+                    <li><strong>b. 容易產生個案漏失</strong> (loss to follow-up)</li>
+                    <li><strong>c. 追蹤分母大</strong></li>
+                    <li><strong>d. 不適用於稀有疾病</strong>（需追蹤極大樣本才湊得到病例）</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 術語表 -->
+      <section class="section" id="sec-glossary">
+        <div class="section-head">
+          <h2>術語表</h2>
+          <span class="badge-source">全份講義核心名詞</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>English</th><th>中文</th><th>完整解釋</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="en">Concurrent cohort study</td><th>同期追蹤法</th><td>於現在依暴露分組健康人，向未來追蹤新病例發生</td></tr>
+              <tr><td lang="en">Historical / Retrospective cohort</td><th>歷史性／非同期追蹤法</th><td>於現在回溯過去歷史暴露資料分組，追蹤過去至今及未來的發病率</td></tr>
+              <tr><td lang="en">Induction time</td><th>誘導期</th><td>暴露開始至疾病啟動之間的時間；歷史性追蹤亦須符合時序與誘導期</td></tr>
+              <tr><td lang="en">Healthy worker effect</td><th>健康工人效應</th><td>受僱勞工整體較一般人口健康，導致拿全人口比較時易低估職業危害</td></tr>
+              <tr><td lang="en">Relative risk (RR / CIR / IDR)</td><th>相對危險性</th><td>暴露組與非暴露組發病率之比值，衡量因果關聯強度</td></tr>
+              <tr><td lang="en">Attributable risk (AR / CID / IDD)</td><th>相差危險性</th><td>暴露組與非暴露組發病率之差值，衡量暴露造成的超額絕對風險</td></tr>
+              <tr><td lang="en">PAR / PARP (AP)</td><th>族群相差危險性（百分比）</th><td>全族群發病率與未暴露組之差（及佔全族群發病之比例）</td></tr>
+              <tr><td lang="en">SMR</td><th>標準化死亡比</th><td>觀察死亡人數 ÷ 依標準人口死亡率推算之預期死亡人數</td></tr>
+              <tr><td lang="en">Confounder</td><th>干擾因子</th><td>同時影響暴露與疾病、扭曲兩者真實關係的第三變項</td></tr>
+              <tr><td lang="en">Propensity score</td><th>傾向分數</th><td>用於配對 (Matching) 時綜合多項干擾變項的匹配機率分數</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 考前必背 -->
+      <section class="section must-know" id="sec-must-know">
+        <div class="section-head">
+          <h2>考前必背<span class="seal">必背</span></h2>
+          <span class="badge-source">核心考點</span>
+        </div>
+        <ol>
+          <li>世代研究法「<strong>先分暴露、再追疾病</strong>」，可直算<strong>發生率、RR 與 AR</strong>，因果時序清楚且無回憶偏差，但<strong>不適合稀有疾病</strong>。</li>
+          <li><strong>非同期（歷史性）追蹤法</strong>可省時省錢並避開道德與長誘導期難題，但必須要有<strong>歷史暴露資料</strong>，且常用於職業研究（<code>SMR</code>）。</li>
+          <li>只依基線分組而不追蹤暴露改變，會使暴露組低估、未暴露組高估，最後導致 <strong>RR 被低估</strong>。</li>
+          <li><strong>追蹤漏失</strong>只有<strong>同時與暴露及發病有關</strong>時才會造成偏差；回應率達 80% 即相當理想。</li>
+          <li>五大計算公式：<code>RR = I_E / I_Ē</code>、<code>AR = I_E − I_Ē</code>、<code>AR% = (RR−1)/RR</code>、<code>PAR = I_T − I_Ē</code>、<code>PARP = (I_T − I_Ē) / I_T</code>。</li>
+          <li>控制干擾因子：設計階段用<strong>隨機分派（唯一控未知）、限制、配對</strong>；分析階段用<strong>分層（M-H）、標準化、多變數迴歸</strong>。</li>
+        </ol>
+      </section>
+
+      <!-- 自我測驗 -->
+      <section class="section quiz" id="sec-quiz">
+        <div class="section-head">
+          <h2>自我測驗</h2>
+          <span class="badge-source">先想答案，再點開核對</span>
+        </div>
+        <details>
+          <summary>Q1：非同期（歷史性）追蹤法與病例對照研究法都會用到過去的資料，兩者有何本質差異？</summary>
+          <p>非同期追蹤法是先回溯過去「有沒有暴露」把健康人分組，再統計後來的新病例發生率（可算發生率、RR、SMR）；病例對照法則是從現在「有沒有得病」分組後倒推過去暴露史。</p>
+        </details>
+        <details>
+          <summary>Q2：追蹤期間若原暴露組有人戒除暴露、原未暴露組有人開始暴露，只用基線資料分析會造成什麼結果？</summary>
+          <p>會造成暴露組發生率被低估、未暴露組發生率被高估，導致兩組差異縮小、<strong>危險性估計值 (RR) 被低估</strong>（往無相關偏移）。（p.18–20）</p>
+        </details>
+        <details>
+          <summary>Q3：世代研究發生追蹤漏失 (loss to follow-up) 時，什麼條件下才會產生偏差？</summary>
+          <p>只有當漏失狀況<strong>同時與暴露及發病有關</strong>時，才會造成偏差。（p.21）</p>
+        </details>
+        <details>
+          <summary>Q4：在控制干擾因子的六種方法中，哪一種能同時控制「未知」的干擾因子？它的主要前提是什麼？</summary>
+          <p><strong>隨機分派 (Randomization)</strong>（僅適用於實驗型／介入性研究），前提是 <strong>sample size 要夠大</strong>，干擾因子才能均勻分佈在兩組。（p.27）</p>
+        </details>
+        <details>
+          <summary>Q5：已知暴露組發生率 8.7%、未暴露組 2.5%、RR = 3.50，試求相差危險性 (AR) 與暴露組病因比率 (AP)？</summary>
+          <p><code>AR = 8.7% − 2.5% = 6.2%</code>；<code>AP = (RR − 1) / RR = (3.50 − 1) / 3.50 ≈ 0.71 (71%)</code>。（p.35）</p>
+        </details>
+      </section>
+
+      <footer class="note-footer">
+        <a href="../../index.html">← 返回課程複習講義目錄</a>
+        <a href="#sec-goals">回到頂部 ↑</a>
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="../../js/notes.js"></script>
+</body>
+</html>

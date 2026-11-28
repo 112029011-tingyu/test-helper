@@ -1,115 +1,661 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 02:蜱蚤蝨蟎之生態及其防治|考前急救-課程重點簡報小站</title>
-<style>
-:root{--bg:#fafaf7;--ink:#1f2328;--muted:#6b7280;--card:#fff;--line:#d9d9d2;--accent:#b4491f;--hl:#fbe9df;--c0:#e8f0fb;--c1:#e9f6ea;--c2:#fdf1d8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--ink:#e8e8e4;--muted:#9aa0a6;--card:#202327;--line:#3a3e44;--accent:#f0956b;--hl:#3a2a22;--c0:#1f2b3d;--c1:#1f3322;--c2:#3a3220}}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.top{max-width:60rem;margin:0 auto;padding:.6rem 1rem;display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
-.top a{color:var(--accent);text-decoration:none}
-.deck{max-width:60rem;margin:0 auto;padding:0 1rem 6rem}
-.slide{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.6rem 2rem;min-height:26rem}
-.slide.on{display:block}
-h2{margin:0 0 1rem;font-size:1.6rem;color:var(--accent);line-height:1.35}
-ul{margin:0;padding-left:1.3rem}li{margin:.55rem 0}
-b{color:var(--accent)}
-.has-side .body{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;align-items:start}
-.side{display:flex;flex-direction:column;gap:.8rem}
-figure{margin:0}figcaption{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.fig img{width:100%;max-height:15rem;object-fit:contain;border-radius:8px;border:1px solid var(--line)}
-.fig.missing img{display:none}
-.fig.missing::before{content:"圖見原 PPT p." attr(data-p);display:block;padding:2rem 1rem;text-align:center;border:1px dashed var(--line);border-radius:8px;color:var(--muted)}
-.diagram svg{width:100%;height:auto}
-svg text{fill:var(--ink);font-size:13px}svg .s{fill:var(--muted);font-size:11.5px}
-svg .b{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .hl{fill:var(--hl);stroke:var(--accent)}
-svg .c0{fill:var(--c0)}svg .c1{fill:var(--c1)}svg .c2{fill:var(--c2)}
-svg .a{stroke:var(--muted);stroke-width:1.6}
-.cover{text-align:center;padding-top:5rem}.cover h1{font-size:2.4rem;margin:.5rem 0;color:var(--accent)}
-.eyebrow,.meta,.sub{color:var(--muted)}.sub{font-size:1.15rem}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5}
-th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}thead th{background:var(--hl)}
-tbody th{white-space:nowrap}
-.quiz details{border:1px solid var(--line);border-radius:8px;padding:.6rem .9rem;margin:.6rem 0}
-.quiz summary{cursor:pointer;font-weight:600}.hint{color:var(--muted)}
-.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:1rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px))}
-.nav button{font:inherit;padding:.4rem 1rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
-.nav button:disabled{opacity:.4;cursor:default}
-.bar{position:absolute;left:0;right:0;top:0;height:3px}.bar i{display:block;height:100%;width:0;background:var(--accent)}
-@media (max-width:640px){.slide{padding:1.1rem}.has-side .body{grid-template-columns:1fr}h2{font-size:1.3rem}}
-@media print{.top,.nav{display:none}.slide{display:block!important;break-inside:avoid;margin-bottom:1rem}}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>病媒管制 Week 02 蜱蚤蝨蟎之生態及其防治｜課程複習講義</title>
+  <link rel="stylesheet" href="../../css/notes.css">
 </head>
 <body>
-<header class="top"><a href="../../index.html">← 回首頁</a><span>病媒管制 Week 02</span></header>
-<main class="deck" id="deck">
-<section class="slide cover" id="s1"><p class="eyebrow">病媒管制 Vector Control・Week 02</p><h1>蜱蚤蝨蟎之生態及其防治</h1><p class="sub">蟎・蜱・蚤・蝨:病媒、傳染途徑、疾病與防治</p><p class="meta">依 1151023 講義整理(王錫杰)・個人學習筆記,非官方教材</p></section>
-<section class="slide" id="s2"><h2>學習目標:蟎引起的疾病與病媒</h2><div class="body"><ul><li><b>恙蟲病</b>——恙蟎;<b>疥瘡</b>——疥蟎</li><li><b>過敏</b>——塵蟎;<b>皮膚炎</b>——蠕形蟎</li><li><b>皮膚被叮癢</b>——熱帶禽蟎</li><li>再看蜱、蚤、蝨各自傳播哪些疾病</li><li>每類都問:台灣有哪些病媒?怎麼傳染?有哪些病?怎麼防治?</li></ul></div></section>
-<section class="slide has-side" id="s3"><h2>恙蟲病:流行與感染途徑</h2><div class="body"><ul><li>高溫潮濕雜草處,小哺乳動物與恙蟎形成<b>流行島</b> (typhus island)</li><li>恙蟎會<b>經卵傳遞</b>病原體;只有幼蟲叮咬</li><li>幼蟲吸組織液,唾液傳病原;多叮皮膚柔軟處</li><li>人是偶然宿主,<b>不會人傳人</b></li><li>高雄 114 年確定 11 例;柴山每年約 10 多例,5 月高峰</li></ul><div class="side"><figure class="diagram"><svg viewBox="0 0 480 290" role="img" aria-label="恙蟲病傳播循環示意圖"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect class="b hl" x="170" y="6" width="140" height="36" rx="8"/><text x="240.0" y="29.0" text-anchor="middle">小型哺乳動物(鼠)</text><rect class="b hl" x="170" y="100" width="140" height="40" rx="8"/><text x="240.0" y="125.0" text-anchor="middle">幼蟎(寄生性)</text><rect class="b " x="170" y="215" width="140" height="40" rx="8"/><text x="240.0" y="240.0" text-anchor="middle">若蟎・成蟎(自由生活)</text><rect class="b " x="8" y="150" width="110" height="40" rx="8"/><text x="63.0" y="175.0" text-anchor="middle">卵(帶病原)</text><rect class="b hl" x="360" y="100" width="112" height="40" rx="8"/><text x="416.0" y="125.0" text-anchor="middle">人(偶然宿主)</text><line class="a" x1="240" y1="44" x2="240" y2="98" marker-end="url(#ah)"/><text class="s" x="288.0" y="71.0" text-anchor="middle">叮咬吸組織液</text><line class="a" x1="240" y1="140" x2="240" y2="213" marker-end="url(#ah)"/><line class="a" x1="170" y1="235" x2="100" y2="192" marker-end="url(#ah)"/><line class="a" x1="70" y1="148" x2="172" y2="128" marker-end="url(#ah)"/><text class="s" x="115.0" y="128.0" text-anchor="middle">經卵傳遞</text><line class="a" x1="312" y1="120" x2="358" y2="120" stroke-dasharray="5 4" marker-end="url(#ah)"/><text class="s" x="416" y="162" text-anchor="middle">不再傳出</text></svg><figcaption>示意圖(依講義文字重繪)</figcaption></figure></div></div></section>
-<section class="slide" id="s4"><h2>恙蟲病:病原與臨床</h2><div class="body"><ul><li>病原 <b>Orientia tsutsugamushi</b>:專性細胞內寄生,對四環黴素、氯黴素敏感</li><li>潛伏期 <b>10–12 天</b>(6–21);50–80% 螫口有無痛<b>焦痂</b></li><li>發燒 ≥39℃;第 4–5 天軀幹起疹;頭痛、結膜充血</li><li>致死率 3–60%,老人較高;免疫不持久,可重複感染</li><li>易誤診為感冒;2005 首例死亡為 8 歲女童,就醫要說明旅遊史</li></ul></div></section>
-<section class="slide has-side" id="s5"><h2>恙蟎:形態與生活史</h2><div class="body"><ul><li><b>地里恙蟎</b> Leptotrombidium deliense;僅<b>幼蟲</b>(6 足)寄生、為病媒</li><li>若蟲與成蟲(8 足)在地表自由生活</li><li>七期:卵、次卵、幼蟎、前若蟎、次若蟎、三若蟎、成蟎;共 58–76 天</li><li>幼蟲背板 1 塊、感覺毛 1 對;背毛 DS 28–30、腹毛 VS 20–22</li><li><b>外消化</b>取食,口器短;刺吸 30–123 小時,平均 69 小時</li></ul><div class="side"><figure class="fig" data-p="29"><img src="../../assets/vector-control/week-02/fig-01.png" alt="地里恙蟎幼蟲背板與剛毛" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>地里恙蟎幼蟲背板與剛毛(原 PPT p.29)</figcaption></figure></div></div></section>
-<section class="slide" id="s6"><h2>恙蟎:孳生地與防治</h2><div class="body"><ul><li>孳生:潮濕有遮蔭的淺層泥土,溪邊、田埂、草叢;與鼠穴有關</li><li>澎湖:茅草、珊瑚礁牆基部、銀合歡、甘藷與花生田</li><li>個人:紮緊袖口褲管、不坐臥草地、塗 DEET、野外後洗澡擦洗皮膚柔軟處</li><li>環境:每半個月除草;翻土(未擾動恙蟎指數 173.7 vs 41.6);滅鼠</li><li>藥劑:雨季多噴,鼠洞周圍 1 m 加量(第滅寧、賽滅寧、撲滅松)</li></ul></div></section>
-<section class="slide has-side" id="s7"><h2>疥瘡:病徵與好發部位</h2><div class="body"><ul><li>人疥蟎 Sarcoptes scabiei 約 0.4 mm,鑽入表皮角質層成隧道</li><li>好發:指縫、手腕、腋窩、乳頭、肚臍、外生殖器</li><li>潛伏期:初次感染 <b>2–6 週</b>;曾感染 <b>1–4 天</b></li><li>對疥蟎代謝物過敏→丘疹、劇癢,夜間或溫暖時加劇</li><li>抓破易<b>二次感染</b>(Staphylococcus aureus)</li></ul><div class="side"><figure class="fig" data-p="47"><img src="../../assets/vector-control/week-02/fig-02.png" alt="疥瘡疹子好發部位" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>疥瘡疹子好發部位(原 PPT p.47)</figcaption></figure></div></div></section>
-<section class="slide" id="s8"><h2>疥瘡:結痂型與診斷</h2><div class="body"><ul><li><b>結痂型(挪威)疥瘡</b>:好發於免疫低下或感覺障礙者</li><li>手腳乾燥鱗屑厚痂,蟲數可達數千,搔癢輕微或無</li><li>皮屑可帶蟲飛散,傳染力強;院所、護理之家易群聚</li><li>易誤診為濕疹;看病徵(紅疹分布、洞穴)只能推測</li><li>確診:洞穴刮屑加 <b>20% KOH</b>,顯微鏡找到蟎</li></ul></div></section>
-<section class="slide has-side" id="s9"><h2>疥蟎:形態、生活史、防治</h2><div class="body"><ul><li>人疥蟎近圓形、乳白色;雄 200–235 µm、雌 330–450 µm</li><li>雌蟲背面有錐形與棒狀短刺;無眼、無氣門</li><li>卵、幼蟲、若蟲、成蟲 4 期;一代 10–14 天;離宿主 2 日死亡</li><li><b>直接接觸</b>(含性接觸)傳染,被褥次之;動物疥蟎不能在人體繁殖</li><li>藥:benzyl benzoate、permethrin、ivermectin;7–10 天重複;<b>全體同治</b></li></ul><div class="side"><figure class="fig" data-p="58"><img src="../../assets/vector-control/week-02/fig-03.png" alt="人疥蟎雌蟲背面" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>人疥蟎雌蟲背面(原 PPT p.58)</figcaption></figure><figure class="fig" data-p="59"><img src="../../assets/vector-control/week-02/fig-04.png" alt="人疥蟎雄蟲腹面" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>人疥蟎雄蟲腹面(原 PPT p.59)</figcaption></figure></div></div></section>
-<section class="slide has-side" id="s10"><h2>塵蟎:過敏原、疾病、形態</h2><div class="body"><ul><li>兒童呼吸道過敏原前三:歐洲室塵蟎、美洲室塵蟎、熱帶無爪蟎</li><li>五種:前三者加腐食酪蟎、普通肉食蟎;分泌物、排泄物、蟲體皆致敏</li><li>致病:氣喘、過敏性鼻炎、蕁麻疹、異位性皮膚炎</li><li>成蟎 170–500 µm,足四對,皮紋細密</li><li>雌雄:美洲室塵蟎雄蟲第 1 對足粗壯、第 4 對細長,具肛吸盤</li></ul><div class="side"><figure class="fig" data-p="75"><img src="../../assets/vector-control/week-02/fig-05.png" alt="美洲室塵蟎雄蟲" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>美洲室塵蟎雄蟲(原 PPT p.75)</figcaption></figure></div></div></section>
-<section class="slide" id="s11"><h2>塵蟎:生活史與防治</h2><div class="body"><ul><li>卵、幼蟎、三期若蟎、成蟎;溫度高發育快,濕度低存活率低</li><li>高濕(70–90%)蟎多;台灣高峰 4–5 月、10–11 月</li><li>棲息:床墊最多,其次棉被、枕頭;食皮屑與黴菌</li><li><b>WHO 標準</b>:每克塵埃 100 隻或 2 µg Der p 1 即致過敏</li><li>防治:濕度 &lt;50%;每週 60℃ 洗寢具;HEPA 吸塵;防蟎寢具</li></ul></div></section>
-<section class="slide has-side" id="s12"><h2>蠕形蟎 (Demodex)</h2><div class="body"><ul><li>寄生毛囊(D. folliculorum)與皮脂腺(D. brevis),頭朝下</li><li>幼蟲、第一齡若蟲 6 足;第二齡若蟲、成蟲 8 足</li><li>好發鼻唇溝、鼻尖、臉頰;致毛囊炎、痤瘡、酒糟鼻、眼腺炎</li><li>宿主專一:人不明顯;犬、山羊、豬嚴重;靠身體接觸傳播</li><li>調查:擠粘法最佳(&gt;膠帶法&gt;擠刮法&gt;刮脂法);防治:正確洗臉、用品專用</li></ul><div class="side"><figure class="fig" data-p="83"><img src="../../assets/vector-control/week-02/fig-06.png" alt="蠕形蟎寄生部位" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>蠕形蟎寄生部位(原 PPT p.83)</figcaption></figure></div></div></section>
-<section class="slide" id="s13"><h2>熱帶禽蟎 (Ornithonyssus bursa)</h2><div class="body"><ul><li>宿主:鴿、麻雀、八哥、斑鳩、藍鵲;離開鳥只僅活 10–21 天</li><li>入侵:陽台、窗台、冷氣平台的鳥巢,沿落地門爬入</li><li>叮咬:夜間劇癢、有蟲爬感,丘疹水泡多在衣物邊緣</li><li>形態:雌 660–707 µm;背板狹長;可能傳西方馬腦炎</li><li>防治:驅鳥清巢、不在鳥出沒處晾曬、全屋吸塵、噴藥</li></ul></div></section>
-<section class="slide" id="s14"><h2>蜱:實例與形態</h2><div class="body"><ul><li>台灣叮人實例:金澤革蜱(耳、眼瞼、頸)、龜形花蜱、銳跗硬蜱</li><li>結論:多在山區活動、寵物寄生或境外旅遊(日本)時被叮</li><li><b>硬蜱</b> Ixodidae 看得到顎體;<b>軟蜱</b> Argasidae 看不到</li><li>身體分<b>顎體</b>與<b>軀體</b>兩部分,無頭胸腹之分</li><li>體長 2–10 mm,蜱蟎亞綱最大;吸飽血雌蜱可達 30 mm</li></ul></div></section>
-<section class="slide has-side" id="s15"><h2>蜱:口器與宿主辨識</h2><div class="body"><ul><li>口器:螯肢 1 對、鬚肢 1 對、<b>口下板</b> 1 片(具逆齒)</li><li>第 1 對足跗節的<b>哈氏器</b>感測氣味、溫濕度</li><li>辨識宿主:CO₂、氨、乳酸等氣味,及體熱、視覺、振動、聲音</li><li>唾液含抗凝血、麻醉、擴血管、抑制免疫物質</li><li><b>共餵傳播</b>:相鄰的蜱共享唾液產物,病原水平擴散</li></ul><div class="side"><figure class="fig" data-p="115"><img src="../../assets/vector-control/week-02/fig-07.png" alt="蜱口器" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>蜱口器(原 PPT p.115)</figcaption></figure><figure class="fig" data-p="119"><img src="../../assets/vector-control/week-02/fig-08.png" alt="蜱外部構造標註圖" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>蜱外部構造標註圖(原 PPT p.119)</figcaption></figure></div></div></section>
-<section class="slide has-side" id="s16"><h2>蜱:生活史與寄主型</h2><div class="body"><ul><li>卵、幼蜱、若蜱、成蜱 4 階段,漸進變態;硬蜱僅 1 個若蟲期</li><li><b>一寄主型</b> 約 2%:全程同一宿主(微小扇頭蜱)</li><li><b>二寄主型</b> 約 2%:幼、若同宿主,成蜱換(非洲扇頭蜱)</li><li><b>三寄主型</b> 約 <b>96%</b>:每期換宿主(全溝硬蜱)</li><li>軟蜱:若蟲期 3–7 齡以上,每齡換宿主,為多寄主型</li></ul><div class="side"><figure class="diagram"><svg viewBox="0 0 480 200" role="img" aria-label="一、二、三寄主型比較示意圖"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="8" y="35">一寄主</text><rect class="b c0" x="110" y="10" width="100" height="36" rx="8"/><text x="160.0" y="33.0" text-anchor="middle">幼蜱(宿主A)</text><rect class="b c0" x="222" y="10" width="100" height="36" rx="8"/><text x="272.0" y="33.0" text-anchor="middle">若蜱(宿主A)</text><line class="a" x1="210" y1="28" x2="220" y2="28" marker-end="url(#ah)"/><rect class="b c0" x="334" y="10" width="100" height="36" rx="8"/><text x="384.0" y="33.0" text-anchor="middle">成蜱(宿主A)</text><line class="a" x1="322" y1="28" x2="332" y2="28" marker-end="url(#ah)"/><text x="8" y="95">二寄主</text><rect class="b c0" x="110" y="70" width="100" height="36" rx="8"/><text x="160.0" y="93.0" text-anchor="middle">幼蜱(宿主A)</text><rect class="b c0" x="222" y="70" width="100" height="36" rx="8"/><text x="272.0" y="93.0" text-anchor="middle">若蜱(宿主A)</text><line class="a" x1="210" y1="88" x2="220" y2="88" marker-end="url(#ah)"/><rect class="b c1" x="334" y="70" width="100" height="36" rx="8"/><text x="384.0" y="93.0" text-anchor="middle">成蜱(宿主B)</text><line class="a" x1="322" y1="88" x2="332" y2="88" marker-end="url(#ah)"/><text x="8" y="155">三寄主</text><rect class="b c0" x="110" y="130" width="100" height="36" rx="8"/><text x="160.0" y="153.0" text-anchor="middle">幼蜱(宿主A)</text><rect class="b c1" x="222" y="130" width="100" height="36" rx="8"/><text x="272.0" y="153.0" text-anchor="middle">若蜱(宿主B)</text><line class="a" x1="210" y1="148" x2="220" y2="148" marker-end="url(#ah)"/><rect class="b c2" x="334" y="130" width="100" height="36" rx="8"/><text x="384.0" y="153.0" text-anchor="middle">成蜱(宿主C)</text><line class="a" x1="322" y1="148" x2="332" y2="148" marker-end="url(#ah)"/><text class="s" x="240" y="192" text-anchor="middle">顏色相同=同一個宿主個體;顏色變了=換宿主</text></svg><figcaption>示意圖(依講義文字重繪)</figcaption></figure></div></div></section>
-<section class="slide" id="s17"><h2>蜱:分類與台灣蜱種</h2><div class="body"><ul><li>蜱目 Ixodida,全世界約 892 種,分 3 科</li><li>硬蜱科約 707 種;軟蜱科約 190 種;納蜱科僅 1 種</li><li>台灣種數:血蜱屬 12、硬蜱屬 8、花蜱屬 5、扇頭蜱屬 3</li><li>常見種:金澤革蜱、龜形花蜱、豪豬血蜱、銳跗硬蜱、卵形硬蜱</li><li>另有血紅、微小、鐮形扇頭蜱與粒形硬蜱;分布圖見原 PPT p.140</li></ul></div></section>
-<section class="slide" id="s18"><h2>蜱媒疾病總覽</h2><div class="body"><ul><li>蜱是僅次於蚊的第二重要病媒</li><li><b>蜱麻痺症</b>:雌蜱唾液毒素致上行性麻痺,非病原體;移除蜱後恢復</li><li>台灣人:萊姆病、SFTS、巴貝氏蟲病、人無形體症、人艾利希體症</li><li>台灣動物:邊蟲病、焦蟲病、萊姆病、艾利希體症、犬肝簇蟲症</li><li>台灣人的蜱媒疾病少,動物的較多</li></ul></div></section>
-<section class="slide has-side" id="s19"><h2>萊姆病 (Lyme borreliosis)</h2><div class="body"><ul><li>病原伯氏疏螺旋體;野生鼠為宿主,人是偶然宿主,不人傳人</li><li>病媒:硬蜱屬 Ixodes;小至 1–1.5 mm 的<b>若蜱</b>最易被忽略</li><li><b>跨蟲期傳播</b>,很少經卵;叮咬約 24–48 小時後才釋出菌</li><li>初期 3–30 天出現<b>遊走性紅斑</b>;後期侵犯心臟、神經、關節</li><li>台灣 2007–2020 共 17 例,<b>全為境外移入</b>(美國 11 例)</li></ul><div class="side"><figure class="fig" data-p="149"><img src="../../assets/vector-control/week-02/fig-09.png" alt="遊走性紅斑" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>遊走性紅斑(原 PPT p.149)</figcaption></figure></div></div></section>
-<section class="slide" id="s20"><h2>SFTS 發熱伴血小板減少綜合症</h2><div class="body"><ul><li>病原 SFTS 病毒(班陽病毒屬,單股 RNA);病媒以<b>長角血蜱</b>為主</li><li>傳播:蜱叮咬;或接觸急性期、死亡病患的血液、體液、飛沫</li><li>潛伏期 7–14 天;發燒、血小板與白血球低;重者多重器官衰竭</li><li>致死率:中國 5.88%、日本 18.06%、韓國 21.18%</li><li>台灣列第四類法定傳染病,24 小時內通報;至 115.04 共 3 例</li></ul></div></section>
-<section class="slide" id="s21"><h2>巴貝氏蟲病 (焦蟲病)</h2><div class="body"><ul><li>病原:巴貝氏原蟲 Babesia;感染人者有 B. microti、B. divergens 等</li><li>病媒:多為硬蜱(美國肩板硬蜱、歐洲篦子硬蜱、中國長角血蜱)</li><li>潛伏期 1–8 週;健康人輕微,脾臟切除或免疫低下者較重</li><li>症狀:發燒、肌痛、寒顫、血小板低、貧血;美國死亡率 0.57%</li><li>台灣 1994 年嘉義、桃園各 1 例;Giemsa 染色、PCR、倉鼠接種確診</li></ul></div></section>
-<section class="slide" id="s22"><h2>無形體症/艾利希體症與蜱咬預防</h2><div class="body"><ul><li>HGA:Anaplasma phagocytophilum;HME:Ehrlichia chaffeensis;潛伏期 5–21 天</li><li>症狀:發燒 97%、頭痛 80%、肌痛;白血球與血小板低、肝指數高</li><li>病媒:HGA 為硬蜱屬;HME 為 Amblyomma americanum;跨蟲期傳播、不經卵</li><li>台灣證據:金門恙蟲病疑似 274 例,31.8% 對 A. phagocytophilum IgG 陽性</li><li>預防:長袖長褲、DEET/Picaridin;返家沐浴檢查;鑷子夾口器輕拉摘除並就醫</li></ul></div></section>
-<section class="slide has-side" id="s23"><h2>鼠疫 (Plague)</h2><div class="body"><ul><li>病原 Yersinia pestis(革蘭陰性,雙極濃染);病媒<b>印度鼠蚤</b></li><li>桿菌在蚤前胃增殖成<b>菌栓</b>,蚤吸不到血而反覆叮咬、換宿主</li><li>潛伏期 1–7 天;死亡率腺鼠疫 30–60%,肺鼠疫近 100%</li><li>腺鼠疫經蚤叮或接觸病獸膿液;肺、喉鼠疫經飛沫</li><li>台灣 1948 起無病例;防治:滅鼠、滅蚤、檢疫、預防注射</li></ul><div class="side"><figure class="fig" data-p="191"><img src="../../assets/vector-control/week-02/fig-10.png" alt="鼠疫桿菌在蚤前胃形成菌栓" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>鼠疫桿菌在蚤前胃形成菌栓(原 PPT p.191)</figcaption></figure></div></div></section>
-<section class="slide has-side" id="s24"><h2>地方性斑疹傷寒 (鼠型斑疹傷寒)</h2><div class="body"><ul><li>病原 Rickettsia typhi;病媒印度鼠蚤、貓蚤;宿主溝鼠、亞洲家鼠</li><li>傷口沾到帶菌<b>蚤糞</b>;少數吸入乾燥蚤糞;不人傳人</li><li>蚤一旦感染終身帶菌;人感染後有終身免疫</li><li>潛伏期 1–2 週;頭痛、惡寒、發燒、軀幹斑疹;死亡率 2%</li><li>台灣 2006–2025 年確定病例以台南市最多(57 例)</li></ul><div class="side"><figure class="diagram"><svg viewBox="0 0 480 220" role="img" aria-label="鼠、蚤、人傳播循環示意圖"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect class="b hl" x="8" y="20" width="100" height="40" rx="8"/><text x="58.0" y="45.0" text-anchor="middle">鼠(宿主)</text><rect class="b hl" x="190" y="20" width="100" height="40" rx="8"/><text x="240.0" y="45.0" text-anchor="middle">印度鼠蚤</text><rect class="b " x="190" y="150" width="100" height="40" rx="8"/><text x="240.0" y="175.0" text-anchor="middle">貓蚤</text><rect class="b hl" x="372" y="85" width="100" height="40" rx="8"/><text x="422.0" y="110.0" text-anchor="middle">人</text><line class="a" x1="108" y1="40" x2="188" y2="40" marker-end="url(#ah)"/><text class="s" x="148.0" y="32.0" text-anchor="middle">吸血感染</text><line class="a" x1="290" y1="50" x2="372" y2="95" marker-end="url(#ah)"/><text class="s" x="341.0" y="64.5" text-anchor="middle">蚤糞污染</text><line class="a" x1="290" y1="160" x2="374" y2="118" stroke-dasharray="5 4" marker-end="url(#ah)"/><line class="a" x1="240" y1="62" x2="240" y2="148" stroke-dasharray="5 4" marker-end="url(#ah)"/><text class="s" x="300" y="112" text-anchor="start">貓蚤亦可傳</text><text class="s" x="376" y="150" text-anchor="start">叮咬傷口接觸</text><text class="s" x="376" y="166" text-anchor="start">/吸入乾燥蚤糞</text></svg><figcaption>示意圖(依講義文字重繪)</figcaption></figure></div></div></section>
-<section class="slide has-side" id="s25"><h2>貓蚤立克次體病與跳蚤鑑定</h2><div class="body"><ul><li>病原 Rickettsia felis;病媒<b>貓蚤</b>;宿主狗、貓、囓齒類等</li><li>台灣首例:2005 年高雄鳳山 27 歲女性,qPCR 與 IFA 確診</li><li>跳蚤:無翅、左右扁平、完全變態,雌雄皆吸血;台灣 34 種</li><li><b>印度鼠蚤</b>:無胸櫛齒與頰櫛齒,中胸側板分二片</li><li><b>貓蚤</b>:有胸櫛齒與頰櫛齒,頭部尖削</li></ul><div class="side"><figure class="fig" data-p="209"><img src="../../assets/vector-control/week-02/fig-11.png" alt="印度鼠蚤" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>印度鼠蚤(原 PPT p.209)</figcaption></figure><figure class="fig" data-p="211"><img src="../../assets/vector-control/week-02/fig-12.png" alt="貓蚤" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>貓蚤(原 PPT p.211)</figcaption></figure></div></div></section>
-<section class="slide has-side" id="s26"><h2>跳蚤:生活史、叮咬與防治</h2><div class="body"><ul><li>叮咬症:紅腫癢數日,抓破易感染;寵物可致過敏性皮膚炎 (FAD)</li><li>處理:冷敷、薄荷油或綠油精;特別敏感者用 hydrocortisone</li><li>預防:防動物進屋、每天檢查寵物、跳蚤梳、吸塵、DEET</li><li>防治:噴動物棲處殺幼蟲、吸塵、降濕、寵物用低毒藥</li><li><b>滅鼠前先除蚤</b>:鼠死後跳蚤會改叮人,擴大危害</li></ul><div class="side"><figure class="diagram"><svg viewBox="0 0 480 190" role="img" aria-label="跳蚤生活史示意圖"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect class="b " x="8" y="75" width="90" height="40" rx="8"/><text x="53.0" y="100.0" text-anchor="middle">成蟲</text><rect class="b " x="130" y="10" width="90" height="40" rx="8"/><text x="175.0" y="35.0" text-anchor="middle">卵</text><rect class="b " x="260" y="75" width="90" height="40" rx="8"/><text x="305.0" y="100.0" text-anchor="middle">幼蟲</text><rect class="b " x="130" y="140" width="90" height="40" rx="8"/><text x="175.0" y="165.0" text-anchor="middle">蛹</text><line class="a" x1="98" y1="85" x2="132" y2="45" marker-end="url(#ah)"/><text class="s" x="85.0" y="49.0" text-anchor="middle">吸血後 1–4 日產卵</text><line class="a" x1="220" y1="30" x2="270" y2="76" marker-end="url(#ah)"/><text class="s" x="267.0" y="51.0" text-anchor="middle">2–12 日</text><line class="a" x1="290" y1="117" x2="222" y2="150" marker-end="url(#ah)"/><text class="s" x="290.0" y="151.5" text-anchor="middle">7–100 日</text><line class="a" x1="130" y1="160" x2="80" y2="117" marker-end="url(#ah)"/><text class="s" x="75.0" y="160.5" text-anchor="middle">1 週–1 年</text><text class="s" x="400" y="95" text-anchor="middle">天數與階段對應</text><text class="s" x="400" y="111" text-anchor="middle">請核對原 PPT p.212</text></svg><figcaption>示意圖(依講義文字重繪)</figcaption></figure></div></div></section>
-<section class="slide has-side" id="s27"><h2>蝨:形態、種類、生活史</h2><div class="body"><ul><li>專性寄生昆蟲,約 500 多種;扁平、無翅、刺吸式口器、足端單爪</li><li><b>頭蝨</b>:頭髮;<b>體蝨</b>:衣服接縫、體毛;<b>陰蝨</b>:陰毛、腋毛、睫毛</li><li>頭蝨、體蝨 2–4 mm;陰蝨 1.5–2 mm,螃蟹狀</li><li>雌蝨把卵產在毛髮根部,貼近頭皮</li><li>髮長約每月 1.27 cm,可由蟲卵離頭皮距離推估感染時間</li></ul><div class="side"><figure class="fig" data-p="226"><img src="../../assets/vector-control/week-02/fig-13.png" alt="頭蝨、體蝨、陰蝨" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>頭蝨、體蝨、陰蝨(原 PPT p.226)</figcaption></figure></div></div></section>
-<section class="slide" id="s28"><h2>蝨:疾病與防治</h2><div class="body"><ul><li>三種蝨病都癢:頭蝨(頭接觸、梳子)、體蝨(衣被)、陰蝨(性接觸)</li><li><b>體蝨</b>傳:流行性斑疹傷寒(死亡 10–60%)、戰壕熱、回歸熱</li><li>感染經擠破蝨子或蝨糞污染傷口;治療 doxycycline 等</li><li>頭蝨:專用洗髮乳,8–12 小時後密梳;7–10 天再用藥;同住者同治</li><li>體蝨、陰蝨:55–60℃ 熱水燙洗 30 分鐘;陰蝨剃毛、性伴侶同治</li></ul></div></section>
-<section class="slide" id="s29"><h2>比較表:蟎・蜱・蚤・蝨</h2><div class="scroll"><table><thead><tr><th></th><th>病原/疾病</th><th>病媒</th><th>防治重點</th></tr></thead><tbody><tr><th>蟎</th><td>恙蟲病(Orientia tsutsugamushi);疥瘡、過敏、皮膚炎為蟎本身危害</td><td>地里恙蟎幼蟲;疥蟎、塵蟎、蠕形蟎、熱帶禽蟎</td><td>除草翻土滅鼠、DEET;疥瘡全體同治;塵蟎控濕熱洗</td></tr><tr><th>蜱</th><td>萊姆病(Borrelia)、SFTS(病毒)、巴貝氏蟲病(Babesia)、HGA/HME</td><td>硬蜱屬、長角血蜱、扇頭蜱等</td><td>長袖長褲、DEET、鑷子摘除、就醫並說明蜱咬史</td></tr><tr><th>蚤</th><td>鼠疫(Y. pestis)、地方性斑疹傷寒(R. typhi)、貓蚤立克次體病(R. felis)</td><td>印度鼠蚤、貓蚤</td><td>先滅蚤再滅鼠;吸塵降濕;寵物處理</td></tr><tr><th>蝨</th><td>流行性斑疹傷寒(R. prowazekii)、戰壕熱(Bartonella)、回歸熱(Borrelia)</td><td>體蝨(頭蝨、陰蝨造成蝨病)</td><td>55–60℃ 熱水燙洗、專用藥劑、密梳、同住者同治</td></tr></tbody></table></div></section>
-<section class="slide" id="s30"><h2>術語表(1/2):蟎類</h2><div class="scroll"><table><thead><tr><th>English</th><th>中文</th><th>一句話解釋</th></tr></thead><tbody><tr><td lang="en">eschar</td><th>焦痂</th><td>恙蟲病螫口的無痛潰瘍</td></tr><tr><td lang="en">typhus island</td><th>流行島</th><td>鼠與恙蟎共同形成的疫區</td></tr><tr><td lang="en">Orientia tsutsugamushi</td><th>恙蟲病立克次體</th><td>專性細胞內寄生的病原</td></tr><tr><td lang="en">transovarial transmission</td><th>經卵傳遞</th><td>病原由母蟎傳到卵</td></tr><tr><td lang="en">external digestion</td><th>外消化</th><td>幼蟲注入唾液,消化組織後再吸</td></tr><tr><td lang="en">crusted scabies</td><th>結痂型疥瘡</th><td>蟲數極多、傳染力強</td></tr><tr><td lang="en">Der p 1</td><th>歐洲室塵蟎主要過敏原</th><td>WHO 閾值 2 µg/g</td></tr><tr><td lang="en">HEPA</td><th>高效濾網</th><td>塵蟎物理防治用吸塵器</td></tr><tr><td lang="en">Demodex</td><th>蠕形蟎</th><td>寄生毛囊與皮脂腺</td></tr><tr><td lang="en">Ornithonyssus bursa</td><th>熱帶禽蟎</th><td>鳥蟎,叮人造成皮膚癢</td></tr></tbody></table></div></section>
-<section class="slide" id="s31"><h2>術語表(2/2):蜱、蚤、蝨</h2><div class="scroll"><table><thead><tr><th>English</th><th>中文</th><th>一句話解釋</th></tr></thead><tbody><tr><td lang="en">hypostome</td><th>口下板</th><td>蜱具逆齒,固定於皮膚</td></tr><tr><td lang="en">Haller's organ</td><th>哈氏器</th><td>蜱第 1 對足的感覺器</td></tr><tr><td lang="en">co-feeding</td><th>共餵傳播</th><td>相鄰蜱共享唾液而傳病原</td></tr><tr><td lang="en">transstadial transmission</td><th>跨蟲期傳播</th><td>病原隨蛻皮傳到下一期</td></tr><tr><td lang="en">erythema migrans</td><th>遊走性紅斑</th><td>萊姆病牛眼狀皮疹</td></tr><tr><td lang="en">tick paralysis</td><th>蜱麻痺症</th><td>雌蜱唾液毒素致上行麻痺</td></tr><tr><td lang="en">Xenopsylla cheopis</td><th>印度鼠蚤</th><td>鼠疫與地方性斑疹傷寒病媒</td></tr><tr><td lang="en">flea allergy dermatitis</td><th>跳蚤過敏性皮膚炎</th><td>寵物被叮後的過敏反應</td></tr><tr><td lang="en">Pediculosis</td><th>蝨病</th><td>蝨寄生引起的搔癢病</td></tr><tr><td lang="en">trench fever</td><th>戰壕熱</th><td>體蝨傳播,非致死</td></tr></tbody></table></div></section>
-<section class="slide" id="s32"><h2>考前必背</h2><div class="body"><ul><li><b>恙蟲病</b>:地里恙蟎幼蟲;焦痂+發燒+皮疹;四環黴素;不人傳人</li><li><b>疥瘡</b>:人疥蟎;指縫好發;KOH 確診;全體同治</li><li><b>塵蟎</b>:WHO 每克 100 隻;濕度 &lt;50%;60℃ 洗寢具</li><li><b>蜱</b>:96% 三寄主型;口下板、哈氏器、共餵傳播</li><li><b>蜱媒病</b>:萊姆病(境外)、SFTS(5–15%)、巴貝氏蟲、HGA/HME</li><li><b>蚤</b>:鼠疫(菌栓)、斑疹傷寒(蚤糞);<b>先滅蚤再滅鼠</b></li><li><b>蝨</b>:體蝨傳流行性斑疹傷寒、戰壕熱、回歸熱;55–60℃ 熱洗</li></ul></div></section>
-<section class="slide" id="s33"><h2>自我測驗</h2><p class="hint">先想答案,再點開檢查。</p><div class="quiz"><details><summary>1. 恙蟎生活史中,哪一期會叮人?</summary><p>幼蟲(6 足);若蟲與成蟲自由生活。</p></details><details><summary>2. 為什麼滅鼠前要先滅蚤?</summary><p>鼠死後,身上的跳蚤會改找新宿主(人)吸血,擴大危害。</p></details><details><summary>3. 疥瘡要如何確診?為何全家要同治?</summary><p>洞穴刮屑加 20% KOH 鏡檢找蟎;傳染靠直接接觸,不論有無症狀都要同時治療。</p></details><details><summary>4. 硬蜱中約 96% 屬哪一種寄主型?</summary><p>三寄主型:幼蜱、若蜱、成蜱各換一次宿主。</p></details><details><summary>5. 台灣的萊姆病病例來源為何?</summary><p>2007–2020 共 17 例,全為境外移入;台灣有病媒蜱但很少叮人,未證實本土病例。</p></details></div></section>
-</main>
-<nav class="nav" aria-label="投影片導覽">
-<button id="prev" type="button">← 上一張</button>
-<span id="pos" aria-live="polite">1 / 33</span>
-<button id="next" type="button">下一張 →</button>
-<div class="bar"><i id="bar"></i></div>
-</nav>
-<script>
-(function(){
-  var s=[].slice.call(document.querySelectorAll('.slide')),i=0;
-  var pos=document.getElementById('pos'),bar=document.getElementById('bar'),pv=document.getElementById('prev'),nx=document.getElementById('next');
-  function show(n,push){
-    i=Math.max(0,Math.min(s.length-1,n));
-    s.forEach(function(e,k){e.classList.toggle('on',k===i)});
-    pos.textContent=(i+1)+' / '+s.length;bar.style.width=((i+1)/s.length*100)+'%';
-    pv.disabled=i===0;nx.disabled=i===s.length-1;
-    if(push!==false){try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
-    window.scrollTo(0,0);
-  }
-  function fromHash(){var m=/^#s(\d+)$/.exec(location.hash);show(m?+m[1]-1:0,false)}
-  pv.onclick=function(){show(i-1)};nx.onclick=function(){show(i+1)};
-  document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '&&e.target===document.body){e.preventDefault();show(i+1)}
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(i-1)}
-  });
-  window.addEventListener('hashchange',fromHash);fromHash();
-})();
+  <div class="note-shell">
 
-</script>
+    <aside class="toc" aria-label="章節目錄">
+      <div class="toc-head">
+        <a class="toc-back" href="../../index.html">← 返回目錄</a>
+        <p class="toc-course">病媒管制・Week 02</p>
+      </div>
+      <div class="toc-actions">
+        <button id="toggle-all-details" class="btn-toggle" type="button" aria-expanded="false">全部展開細節</button>
+      </div>
+      <p class="toc-title">章節目錄</p>
+      <ul class="toc-list">
+        <li><a href="#sec-goals">本週學習目標</a></li>
+        <li><a href="#sec-chigger">一、蟎類 (1)：恙蟎與恙蟲病</a></li>
+        <li><a href="#sec-scabies">二、蟎類 (2)：疥蟎與疥瘡</a></li>
+        <li><a href="#sec-dust-mite">三、蟎類 (3)：塵蟎・蠕形蟎・熱帶禽蟎</a></li>
+        <li><a href="#sec-tick-bio">四、蜱類：形態、生活史與台灣蜱種</a></li>
+        <li><a href="#sec-tick-disease">五、蜱媒疾病與叮咬預防</a></li>
+        <li><a href="#sec-flea">六、蚤類：鼠疫、斑疹傷寒與防治</a></li>
+        <li><a href="#sec-louse">七、蝨類：種類、疾病與防治</a></li>
+        <li><a href="#sec-compare">綜合比較表：蟎・蜱・蚤・蝨</a></li>
+        <li><a href="#sec-glossary">術語表</a></li>
+        <li><a href="#sec-must-know">考前必背</a></li>
+        <li><a href="#sec-quiz">自我測驗</a></li>
+      </ul>
+    </aside>
+
+    <main class="note-main">
+      <header class="note-header">
+        <div class="titles">
+          <p class="eyebrow">Vector Control・Week 02</p>
+          <h1>Week 02:蜱蚤蝨蟎之生態及其防治</h1>
+          <p class="sub">蟎・蜱・蚤・蝨：台灣主要病媒、傳染途徑、臨床疾病與防治對策</p>
+          <p class="meta">依 1151023 講義整理（王錫杰）・個人學習筆記，非官方教材</p>
+        </div>
+        <p class="course">病媒管制 (Vector Control)</p>
+      </header>
+
+      <!-- 學習目標 -->
+      <section class="section" id="sec-goals">
+        <div class="section-head">
+          <h2>本週學習目標</h2>
+          <span class="badge-source">原 PPT 開頭（頁碼待確認）</span>
+        </div>
+        <ul>
+          <li>釐清五種常見蟎類引起的疾病與危害對應：<strong>恙蟲病</strong>（恙蟎）、<strong>疥瘡</strong>（疥蟎）、<strong>過敏</strong>（塵蟎）、<strong>皮膚炎</strong>（蠕形蟎）、<strong>皮膚被叮癢</strong>（熱帶禽蟎）。</li>
+          <li>掌握<strong>蜱、蚤、蝨</strong>各自傳播的代表性病原與疾病。</li>
+          <li>對每一類節肢動物建立四個核心考點架構：<strong>台灣有哪些病媒 → 如何傳染 → 引起什麼病 → 如何防治</strong>。</li>
+        </ul>
+      </section>
+
+      <!-- 一、恙蟎與恙蟲病 -->
+      <section class="section" id="sec-chigger">
+        <div class="section-head">
+          <h2>一、蟎類 (1)：恙蟎與恙蟲病</h2>
+          <span class="badge-source">含原 PPT p.29（其餘頁碼待確認）</span>
+        </div>
+
+        <h3>1. 流行生態與傳播途徑</h3>
+        <ul>
+          <li><strong>流行島 (Typhus island)</strong>：高溫潮濕的雜草處，小型哺乳動物（鼠類）與恙蟎共同形成疫區。</li>
+          <li><strong>關鍵傳播規則</strong>：恙蟎會<strong>經卵傳遞 (Transovarial transmission)</strong> 病原體；生活史中<strong>只有幼蟲（幼蟎，6 足）</strong>會寄生叮咬宿主，吸取組織液並由唾液傳播病原；多叮咬皮膚柔軟處。</li>
+          <li><strong>人類角色</strong>：人是偶然宿主，<strong>不會人傳人</strong>。</li>
+          <li><strong>本土疫情</strong>：高雄 114 年確定 11 例；柴山每年約 10 多例，以 5 月為高峰。</li>
+        </ul>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 480 290" role="img" aria-label="恙蟲病傳播循環示意圖">
+            <defs>
+              <marker id="ah-chigger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <rect class="b hl" x="170" y="6" width="140" height="36" rx="6"/>
+            <text x="240" y="29" text-anchor="middle">小型哺乳動物（鼠）</text>
+            <rect class="b hl" x="170" y="100" width="140" height="40" rx="6"/>
+            <text x="240" y="125" text-anchor="middle">幼蟎（寄生性）</text>
+            <rect class="b" x="170" y="215" width="140" height="40" rx="6"/>
+            <text x="240" y="240" text-anchor="middle">若蟎・成蟎（自由生活）</text>
+            <rect class="b" x="8" y="150" width="110" height="40" rx="6"/>
+            <text x="63" y="175" text-anchor="middle">卵（帶病原）</text>
+            <rect class="b hl" x="360" y="100" width="112" height="40" rx="6"/>
+            <text x="416" y="125" text-anchor="middle">人（偶然宿主）</text>
+            <line class="a" x1="240" y1="44" x2="240" y2="98" marker-end="url(#ah-chigger)"/>
+            <text class="s" x="288" y="71" text-anchor="middle">叮咬吸組織液</text>
+            <line class="a" x1="240" y1="140" x2="240" y2="213" marker-end="url(#ah-chigger)"/>
+            <line class="a" x1="170" y1="235" x2="100" y2="192" marker-end="url(#ah-chigger)"/>
+            <line class="a" x1="70" y1="148" x2="172" y2="128" marker-end="url(#ah-chigger)"/>
+            <text class="s" x="115" y="128" text-anchor="middle">經卵傳遞</text>
+            <line class="a" x1="312" y1="120" x2="358" y2="120" stroke-dasharray="5 4" marker-end="url(#ah-chigger)"/>
+            <text class="s" x="416" y="162" text-anchor="middle">不再傳出</text>
+          </svg>
+          <figcaption>圖 1：恙蟲病傳播循環示意圖（依講義文字重繪）</figcaption>
+        </figure>
+
+        <h3>2. 病原、臨床表現與孳生防治</h3>
+        <ul>
+          <li><strong>病原</strong>：<code>Orientia tsutsugamushi</code>（恙蟲病立克次體），為專性細胞內寄生菌，對<strong>四環黴素</strong>、<strong>氯黴素</strong>敏感。</li>
+          <li><strong>臨床重點</strong>：潛伏期 <strong>10–12 天</strong>（範圍 6–21 天）；50–80% 患者於螫口處出現無痛<strong>焦痂 (Eschar)</strong>；高燒 ≥ 39℃、第 4–5 天軀幹起疹、頭痛、結膜充血。</li>
+          <li><strong>預後與就醫提醒</strong>：未治致死率 3–60%（老人較高）；免疫不持久，可重複感染；初期易誤診為感冒，就醫時務必說明旅遊／野外活動史（2005 年台灣首例死亡個案為 8 歲女童）。</li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：地里恙蟎形態、7 期生活史與詳細防治方式</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>台灣主要病媒</strong>：<strong>地里恙蟎</strong> (<code>Leptotrombidium deliense</code>)。</li>
+              <li><strong>形態與取食</strong>：僅<strong>幼蟲（6 足）</strong>寄生於宿主；若蟲與成蟲（8 足）於地表自由生活。幼蟲具背板 1 塊、感覺毛 1 對；背毛 DS 28–30、腹毛 VS 20–22。口器短，採<strong>外消化 (External digestion)</strong>（注入唾液消化宿主組織後再吸取），刺吸時間 30–123 小時（平均 69 小時）。</li>
+              <li><strong>生活史七期</strong>：卵 → 次卵 → 幼蟎 → 前若蟎 → 次若蟎 → 三若蟎 → 成蟎，共約 58–76 天。</li>
+              <li><strong>孳生地特徵</strong>：潮濕有遮蔭的淺層泥土、溪邊、田埂、草叢，且與鼠穴密切相關（澎湖常見於茅草、珊瑚礁牆基部、銀合歡、甘藷與花生田）。</li>
+              <li><strong>三層防治對策</strong>：
+                <ul>
+                  <li><em>個人防護</em>：紮緊袖口與褲管、不坐臥草地、塗抹 DEET、離開野外後儘快洗澡並擦洗皮膚柔軟處。</li>
+                  <li><em>環境管理</em>：每半個月除草一次；翻土擾動土壤（未擾動區恙蟎指數 173.7 vs 翻土區 41.6）；配合滅鼠。</li>
+                  <li><em>藥劑防治</em>：雨季加強噴灑，鼠洞周圍 1 m 範圍加量施藥（常用第滅寧、賽滅寧、撲滅松）。</li>
+                </ul>
+              </li>
+            </ul>
+            <figure>
+              <img src="../../assets/vector-control/week-02/fig-01.png" alt="地里恙蟎幼蟲背板與剛毛構造圖" loading="lazy">
+              <figcaption>圖 2：地里恙蟎幼蟲背板與剛毛（原 PPT p.29）</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <aside class="ai-note">
+          <p class="ai-note-head">
+            <span class="badge-ai">AI 補充</span>
+            <span class="ai-disclaimer">以下為 AI 補充的記憶串聯，非原講義內容，有疑慮請自行查證</span>
+          </p>
+          <p>為什麼只有幼蟎叮人，卻能把病原一直傳下去？關鍵在於「經卵傳遞」——幼蟎吸到病原（或本身自母代繼承）後，歷經自由生活的若蟎與成蟎期都不需要吸血，直接由雌成蟎把病原傳進下一代的卵中，讓下一批孵出的幼蟎一出生就帶有傳染力。</p>
+        </aside>
+      </section>
+
+      <!-- 二、疥蟎與疥瘡 -->
+      <section class="section" id="sec-scabies">
+        <div class="section-head">
+          <h2>二、蟎類 (2)：疥蟎與疥瘡</h2>
+          <span class="badge-source">含原 PPT p.47、58–59（其餘頁碼待確認）</span>
+        </div>
+
+        <ul>
+          <li><strong>病媒與機制</strong>：人疥蟎 (<code>Sarcoptes scabiei</code>) 體長約 0.4 mm，會鑽入表皮角質層形成隧道；患者因對疥蟎代謝物產生過敏反應而出現丘疹與劇癢（夜間或環境溫暖時加劇），抓破易引發 <code>Staphylococcus aureus</code> 二次感染。</li>
+          <li><strong>好發部位</strong>：指縫、手腕、腋窩、乳頭、肚臍、外生殖器。</li>
+          <li><strong>潛伏期差異</strong>：初次感染約 <strong>2–6 週</strong>才出現症狀；曾感染者再次感染僅需 <strong>1–4 天</strong>。</li>
+          <li><strong>確診方法</strong>：臨床表現易誤診為濕疹，看紅疹或洞穴僅能推測；<strong>確診需刮取洞穴皮屑加 20% KOH</strong>，於顯微鏡下找到蟲體或蟲卵。</li>
+          <li><strong>治療原則</strong>：外用或口服藥物（benzyl benzoate、permethrin、ivermectin），7–10 天後重複治療一次，且務必<strong>全體同住者／接觸者同步治療</strong>。</li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：結痂型（挪威）疥瘡特徵、疥蟎形態與傳染途徑</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>結痂型／挪威疥瘡 (Crusted scabies)</strong>：好發於免疫低下或感覺障礙者；手腳出現乾燥鱗屑厚痂，蟲數可達數千隻以上，但搔癢感可能輕微甚至無感。因脫落皮屑可夾帶蟲體飛散，傳染力極強，醫療院所與護理之家易發生群聚感染。</li>
+              <li><strong>形態特徵</strong>：人疥蟎近圓形、乳白色，無眼、無氣門；雄蟲 200–235 µm、雌蟲 330–450 µm，雌蟲背面具錐形與棒狀短刺。</li>
+              <li><strong>生活史</strong>：卵、幼蟲、若蟲、成蟲共 4 期；一代約 10–14 天；離開宿主約 2 日即死亡。</li>
+              <li><strong>傳染方式</strong>：以<strong>直接皮膚接觸</strong>（含性接觸）為主，接觸被褥衣物次之；動物疥蟎無法在人體內持續繁殖。</li>
+            </ul>
+            <div class="fig-grid">
+              <figure>
+                <img src="../../assets/vector-control/week-02/fig-02.png" alt="疥瘡疹子好發部位示意圖" loading="lazy">
+                <figcaption>圖 3：疥瘡疹子好發部位（原 PPT p.47）</figcaption>
+              </figure>
+              <figure>
+                <img src="../../assets/vector-control/week-02/fig-03.png" alt="人疥蟎雌蟲背面構造圖" loading="lazy">
+                <figcaption>圖 4：人疥蟎雌蟲背面（原 PPT p.58）</figcaption>
+              </figure>
+              <figure>
+                <img src="../../assets/vector-control/week-02/fig-04.png" alt="人疥蟎雄蟲腹面構造圖" loading="lazy">
+                <figcaption>圖 5：人疥蟎雄蟲腹面（原 PPT p.59）</figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 三、塵蟎・蠕形蟎・熱帶禽蟎 -->
+      <section class="section" id="sec-dust-mite">
+        <div class="section-head">
+          <h2>三、蟎類 (3)：塵蟎・蠕形蟎・熱帶禽蟎</h2>
+          <span class="badge-source">含原 PPT p.75、83（其餘頁碼待確認）</span>
+        </div>
+
+        <h3>1. 塵蟎 (House dust mites)</h3>
+        <ul>
+          <li><strong>兒童呼吸道過敏原前三名</strong>：歐洲室塵蟎、美洲室塵蟎、熱帶無爪蟎（五種常見種另含腐食酪蟎、普通肉食蟎）。</li>
+          <li><strong>致敏物質與疾病</strong>：分泌物、排泄物與蟲體碎片皆可致敏，引起氣喘、過敏性鼻炎、蕁麻疹、異位性皮膚炎。</li>
+          <li><strong>WHO 致敏標準</strong>：每克塵埃含 <strong>100 隻</strong>塵蟎，或 <strong>2 µg Der p 1</strong> 主要過敏原，即可誘發過敏。</li>
+          <li><strong>防治四招</strong>：控制室內相對濕度 <strong>&lt; 50%</strong>、每週以 <strong>60℃ 熱水</strong>清洗寢具、使用 HEPA 吸塵器、搭配防蟎寢具。</li>
+        </ul>
+
+        <h3>2. 蠕形蟎 (Demodex) 與熱帶禽蟎 (Ornithonyssus bursa)</h3>
+        <ul>
+          <li><strong>蠕形蟎</strong>：寄生於毛囊（<code>D. folliculorum</code>）與皮脂腺（<code>D. brevis</code>），蟲體頭朝下；好發鼻唇溝、鼻尖、臉頰，可引起毛囊炎、痤瘡、酒糟鼻、眼腺炎；靠身體接觸傳播，防治靠正確洗臉與個人用品專用。</li>
+          <li><strong>熱帶禽蟎</strong>：主要宿主為鴿子、麻雀、八哥、斑鳩、藍鵲等鳥類（離開鳥隻僅活 10–21 天）；常由陽台、窗台或冷氣平台的鳥巢沿門縫爬入室內。多在夜間叮咬造成劇癢與蟲爬感，丘疹水泡常集中於衣物邊緣（內衣褲、袖口褲頭）；防治需<strong>驅鳥清巢</strong>、不在鳥類出沒處晾曬衣物、全屋吸塵與噴藥。</li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：三種蟎類的形態、台灣季節高峰與調查方法</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>塵蟎形態與生態</strong>：成蟎 170–500 µm、足四對、皮紋細密；美洲室塵蟎雄蟲第 1 對足粗壯、第 4 對細長並具肛吸盤。生活史分卵、幼蟎、三期若蟎、成蟎；高溫發育快，高濕（70–90%）數量多，台灣高峰為 <strong>4–5 月</strong>與 <strong>10–11 月</strong>；最集中於床墊，其次棉被與枕頭，以皮屑與黴菌為食。</li>
+              <li><strong>蠕形蟎生活史與採樣</strong>：幼蟲及第一齡若蟲 6 足；第二齡若蟲及成蟲 8 足。宿主專一性於人類不明顯，但在犬、山羊、豬可致嚴重皮膚病。調查檢出率排序：<strong>擠粘法最佳 &gt; 膠帶法 &gt; 擠刮法 &gt; 刮脂法</strong>。</li>
+              <li><strong>熱帶禽蟎特徵</strong>：雌蟲 660–707 µm、背板狹長；文獻提及可能傳播西方馬腦炎。</li>
+            </ul>
+            <div class="fig-grid">
+              <figure>
+                <img src="../../assets/vector-control/week-02/fig-05.png" alt="美洲室塵蟎雄蟲形態圖" loading="lazy">
+                <figcaption>圖 6：美洲室塵蟎雄蟲（原 PPT p.75）</figcaption>
+              </figure>
+              <figure>
+                <img src="../../assets/vector-control/week-02/fig-06.png" alt="蠕形蟎寄生於毛囊與皮脂腺示意圖" loading="lazy">
+                <figcaption>圖 7：蠕形蟎寄生部位（原 PPT p.83）</figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 四、蜱類生態與形態 -->
+      <section class="section" id="sec-tick-bio">
+        <div class="section-head">
+          <h2>四、蜱類：形態構造、生活史與台灣蜱種</h2>
+          <span class="badge-source">含原 PPT p.115、119、140（其餘頁碼待確認）</span>
+        </div>
+
+        <ul>
+          <li><strong>硬蜱 vs 軟蜱（最速外觀辨別）</strong>：蟲體僅分<strong>顎體</strong>與<strong>軀體</strong>兩部分（無頭胸腹分節）；由背面觀，<strong>硬蜱科 (Ixodidae)</strong> 看得到顎體，<strong>軟蜱科 (Argasidae)</strong> 看不到顎體。體長 2–10 mm（蜱蟎亞綱最大），吸飽血的雌蜱可膨大至 30 mm。</li>
+          <li><strong>口器與感測器官</strong>：口器包含螯肢 1 對、鬚肢 1 對、具逆齒的<strong>口下板 (Hypostome) 1 片</strong>（用以牢牢固定皮膚）；第 1 對足跗節上的<strong>哈氏器 (Haller's organ)</strong> 用於感測 CO₂、氨、乳酸氣味與溫濕度。</li>
+          <li><strong>生活史與寄主型</strong>：經卵、幼蜱、若蜱、成蜱 4 階段（漸進變態）；硬蜱僅 1 個若蟲期，其中約 <strong>96% 為三寄主型</strong>（每期換一次宿主，如全溝硬蜱）；軟蜱若蟲期達 3–7 齡以上，每齡換宿主（多寄主型）。</li>
+          <li><strong>共餵傳播 (Co-feeding)</strong>：相鄰叮咬的蜱共享唾液抗凝血／免疫抑制產物，病原可不經宿主全身菌血症即水平擴散給鄰近的蜱。</li>
+        </ul>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 480 200" role="img" aria-label="一、二、三寄主型比較示意圖">
+            <defs>
+              <marker id="ah-tick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <text x="8" y="35">一寄主 (約2%)</text>
+            <rect class="b c0" x="115" y="10" width="102" height="36" rx="6"/>
+            <text x="166" y="33" text-anchor="middle">幼蜱（宿主 A）</text>
+            <rect class="b c0" x="229" y="10" width="102" height="36" rx="6"/>
+            <text x="280" y="33" text-anchor="middle">若蜱（宿主 A）</text>
+            <line class="a" x1="217" y1="28" x2="227" y2="28" marker-end="url(#ah-tick)"/>
+            <rect class="b c0" x="343" y="10" width="102" height="36" rx="6"/>
+            <text x="394" y="33" text-anchor="middle">成蜱（宿主 A）</text>
+            <line class="a" x1="331" y1="28" x2="341" y2="28" marker-end="url(#ah-tick)"/>
+
+            <text x="8" y="95">二寄主 (約2%)</text>
+            <rect class="b c0" x="115" y="70" width="102" height="36" rx="6"/>
+            <text x="166" y="93" text-anchor="middle">幼蜱（宿主 A）</text>
+            <rect class="b c0" x="229" y="70" width="102" height="36" rx="6"/>
+            <text x="280" y="93" text-anchor="middle">若蜱（宿主 A）</text>
+            <line class="a" x1="217" y1="88" x2="227" y2="88" marker-end="url(#ah-tick)"/>
+            <rect class="b c1" x="343" y="70" width="102" height="36" rx="6"/>
+            <text x="394" y="93" text-anchor="middle">成蜱（宿主 B）</text>
+            <line class="a" x1="331" y1="88" x2="341" y2="88" marker-end="url(#ah-tick)"/>
+
+            <text x="8" y="155">三寄主 (約96%)</text>
+            <rect class="b c0" x="115" y="130" width="102" height="36" rx="6"/>
+            <text x="166" y="153" text-anchor="middle">幼蜱（宿主 A）</text>
+            <rect class="b c1" x="229" y="130" width="102" height="36" rx="6"/>
+            <text x="280" y="153" text-anchor="middle">若蜱（宿主 B）</text>
+            <line class="a" x1="217" y1="148" x2="227" y2="148" marker-end="url(#ah-tick)"/>
+            <rect class="b c2" x="343" y="130" width="102" height="36" rx="6"/>
+            <text x="394" y="153" text-anchor="middle">成蜱（宿主 C）</text>
+            <line class="a" x1="331" y1="148" x2="341" y2="148" marker-end="url(#ah-tick)"/>
+
+            <text class="s" x="240" y="190" text-anchor="middle">框線顏色相同＝同一個宿主個體；切換顏色/虛線＝換宿主</text>
+          </svg>
+          <figcaption>圖 8：硬蜱一、二、三寄主型比較示意圖（依講義文字重繪）</figcaption>
+        </figure>
+
+        <div class="ref-ppt">
+          <span class="ref-ppt-tag">[建議回看原 PPT p.115、p.119、p.140]</span>
+          <span>口器逆齒構造（p.115）、硬蜱/軟蜱外部構造標註（p.119）與台灣蜱種地理分布圖（p.140）屬於精確解剖與分布圖，考前建議對照原投影片確認顎體、盾板、氣門板與口下板位置。</span>
+        </div>
+
+        <details class="detail-box">
+          <summary>展開細節：世界分類、寄主型代表種、台灣叮人實例與種數統計</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>世界分類</strong>：蜱目 (Ixodida) 約 892 種，分 3 科——硬蜱科約 707 種、軟蜱科約 190 種、納蜱科僅 1 種。</li>
+              <li><strong>寄主型代表種</strong>：一寄主型約 2%（例：微小扇頭蜱）；二寄主型約 2%（幼與若同宿主、成蜱換，例：非洲扇頭蜱）；三寄主型約 96%（每期皆換宿主，例：全溝硬蜱）。</li>
+              <li><strong>台灣常見蜱種</strong>：血蜱屬 12 種、硬蜱屬 8 種、花蜱屬 5 種、扇頭蜱屬 3 種；常見種含金澤革蜱、龜形花蜱、豪豬血蜱、銳跗硬蜱、卵形硬蜱，另有血紅、微小、鐮形扇頭蜱與粒形硬蜱。</li>
+              <li><strong>台灣叮人實例</strong>：金澤革蜱（叮咬耳、眼瞼、頸部）、龜形花蜱、銳跗硬蜱；結論多發生於山區活動、寵物寄生或境外旅遊（如日本）時被叮咬。</li>
+              <li><strong>宿主辨識與唾液成分</strong>：靠 CO₂、氨、乳酸氣味及體熱、視覺、振動、聲音定位；唾液含抗凝血、麻醉、擴血管與免疫抑制物質，因此被叮當下常無痛感。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 五、蜱媒疾病 -->
+      <section class="section" id="sec-tick-disease">
+        <div class="section-head">
+          <h2>五、蜱媒疾病與叮咬預防</h2>
+          <span class="badge-source">含原 PPT p.149（其餘頁碼待確認）</span>
+        </div>
+
+        <p>蜱是僅次於蚊子的第二重要病媒（台灣人類病例少，動物病例較多，如邊蟲病、焦蟲病、犬肝簇蟲症）。除傳染病原外，雌蜱唾液毒素本身可引起<strong>蜱麻痺症 (Tick paralysis)</strong>（上行性麻痺，摘除蜱後即可恢復）。</p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>疾病</th><th>病原與病媒</th><th>傳播關鍵</th><th>臨床重點與台灣現況</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>萊姆病<br>(Lyme borreliosis)</th>
+                <td>伯氏疏螺旋體；硬蜱屬 (<code>Ixodes</code>)，1–1.5 mm 的<strong>若蜱</strong>最易被忽略</td>
+                <td><strong>跨蟲期傳播</strong>（極少經卵）；叮咬約 <strong>24–48 小時</strong>後才釋出菌</td>
+                <td>初期 3–30 天出現<strong>遊走性紅斑</strong>；後期侵犯心臟、神經、關節。台灣 2007–2020 共 17 例，<strong>全為境外移入</strong>（美國 11 例）</td>
+              </tr>
+              <tr>
+                <th>SFTS<br>發熱伴血小板減少綜合症</th>
+                <td>SFTS 病毒（班陽病毒屬，單股 RNA）；<strong>長角血蜱</strong>為主</td>
+                <td>蜱叮咬；亦可接觸急性期或死亡病患血液、體液、飛沫</td>
+                <td>潛伏期 7–14 天；發燒、血小板與白血球低下、重者多重器官衰竭。致死率：中國 5.88%、日本 18.06%、韓國 21.18%。台灣列<strong>第四類法定傳染病</strong>（24 小時通報），至 115.04 共 3 例</td>
+              </tr>
+              <tr>
+                <th>巴貝氏蟲病<br>(焦蟲病)</th>
+                <td>巴貝氏原蟲 (<code>Babesia</code>)；歐美肩板/篦子硬蜱、中國長角血蜱</td>
+                <td>蜱叮咬傳染紅血球內原蟲</td>
+                <td>潛伏期 1–8 週；健康人症狀輕微，脾臟切除或免疫低下者嚴重（貧血、血小板低）。台灣 1994 年嘉義、桃園各 1 例</td>
+              </tr>
+              <tr>
+                <th>無形體症 / 艾利希體症<br>(HGA / HME)</th>
+                <td>HGA：<code>Anaplasma phagocytophilum</code>（硬蜱屬）<br>HME：<code>Ehrlichia chaffeensis</code>（<code>Amblyomma americanum</code>）</td>
+                <td>跨蟲期傳播，不經卵</td>
+                <td>潛伏期 5–21 天；發燒 97%、頭痛 80%、肌痛、白血球與血小板低、肝指數升高。金門恙蟲病疑似 274 例中，31.8% 對 HGA IgG 陽性</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul>
+          <li><strong>蜱咬預防與正確處置</strong>：山林活動穿長袖長褲並使用 DEET 或 Picaridin；返家立即沐浴檢查皮膚；若發現被叮咬，應以<strong>鑷子貼近皮膚夾住口器輕拉垂直摘除</strong>（勿徒手捏破蟲腹或塗抹油劑逼出），保留蟲體並儘速就醫說明蜱咬史。</li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：萊姆病遊走性紅斑照片與巴貝氏蟲確診方式</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>萊姆病宿主關係</strong>：野生鼠為主要保毒宿主，人是偶然宿主，不會人傳人。</li>
+              <li><strong>巴貝氏蟲病診斷</strong>：可透過血液抹片 Giemsa 染色、PCR 檢測或倉鼠接種確診；美國病例死亡率約 0.57%。</li>
+            </ul>
+            <figure>
+              <img src="../../assets/vector-control/week-02/fig-09.png" alt="萊姆病典型遊走性紅斑皮疹外觀" loading="lazy">
+              <figcaption>圖 9：萊姆病遊走性紅斑（Erythema migrans，原 PPT p.149）</figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      <!-- 六、蚤類 -->
+      <section class="section" id="sec-flea">
+        <div class="section-head">
+          <h2>六、蚤類：鼠疫、斑疹傷寒與跳蚤鑑定防治</h2>
+          <span class="badge-source">含原 PPT p.191、209、211–212（其餘頁碼待確認）</span>
+        </div>
+
+        <h3>1. 跳蚤傳播的三種主要疾病</h3>
+        <ul>
+          <li><strong>鼠疫 (Plague)</strong>：病原 <code>Yersinia pestis</code>（革蘭陰性、雙極濃染），主要病媒為<strong>印度鼠蚤</strong>。桿菌在蚤前胃增殖形成<strong>菌栓</strong>，使跳蚤無法順利吸血而飢餓反覆叮咬、頻繁換宿主。潛伏期 1–7 天；腺鼠疫死亡率 30–60%（經蚤叮或接觸病獸膿液），肺／喉鼠疫經飛沫傳播、死亡率近 100%。台灣自 1948 年起已無病例。</li>
+          <li><strong>地方性（鼠型）斑疹傷寒</strong>：病原 <code>Rickettsia typhi</code>，病媒為印度鼠蚤、貓蚤，宿主為溝鼠、亞洲家鼠。靠叮咬傷口沾到帶菌<strong>蚤糞</strong>感染（少數吸入乾燥蚤糞），<strong>不人傳人</strong>；蚤終身帶菌，人感染後具終身免疫。潛伏期 1–2 週，死亡率約 2%；台灣 2006–2025 年確定病例以<strong>台南市最多（57 例）</strong>。</li>
+          <li><strong>貓蚤立克次體病</strong>：病原 <code>Rickettsia felis</code>，病媒為<strong>貓蚤</strong>，宿主包括狗、貓、囓齒類等；台灣首例為 2005 年高雄鳳山 27 歲女性（qPCR 與 IFA 確診）。</li>
+        </ul>
+
+        <h3>2. 形態鑑定與核心防治鐵則</h3>
+        <ul>
+          <li><strong>跳蚤通徵</strong>：無翅、左右扁平、完全變態，雌雄皆吸血（台灣共 34 種）。</li>
+          <li><strong>關鍵鑑別</strong>：<strong>印度鼠蚤</strong>（無胸櫛齒與頰櫛齒，中胸側板分二片） vs <strong>貓蚤</strong>（有胸櫛齒與頰櫛齒，頭部尖削）。</li>
+          <li><strong>防治第一原則：滅鼠前先除蚤！</strong>（鼠死後跳蚤失去原宿主，會立即改叮人類而擴大危害）。</li>
+        </ul>
+
+        <div class="fig-grid">
+          <figure class="diagram">
+            <svg viewBox="0 0 480 220" role="img" aria-label="地方性斑疹傷寒鼠、蚤、人傳播循環示意圖">
+              <defs>
+                <marker id="ah-flea-cycle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+                </marker>
+              </defs>
+              <rect class="b hl" x="8" y="20" width="100" height="40" rx="6"/>
+              <text x="58" y="45" text-anchor="middle">鼠（宿主）</text>
+              <rect class="b hl" x="190" y="20" width="100" height="40" rx="6"/>
+              <text x="240" y="45" text-anchor="middle">印度鼠蚤</text>
+              <rect class="b" x="190" y="150" width="100" height="40" rx="6"/>
+              <text x="240" y="175" text-anchor="middle">貓蚤</text>
+              <rect class="b hl" x="372" y="85" width="100" height="40" rx="6"/>
+              <text x="422" y="110" text-anchor="middle">人</text>
+              <line class="a" x1="108" y1="40" x2="188" y2="40" marker-end="url(#ah-flea-cycle)"/>
+              <text class="s" x="148" y="32" text-anchor="middle">吸血感染</text>
+              <line class="a" x1="290" y1="50" x2="372" y2="95" marker-end="url(#ah-flea-cycle)"/>
+              <text class="s" x="341" y="64" text-anchor="middle">蚤糞污染</text>
+              <line class="a" x1="290" y1="160" x2="374" y2="118" stroke-dasharray="5 4" marker-end="url(#ah-flea-cycle)"/>
+              <line class="a" x1="240" y1="62" x2="240" y2="148" stroke-dasharray="5 4" marker-end="url(#ah-flea-cycle)"/>
+              <text class="s" x="296" y="112" text-anchor="start">貓蚤亦可傳</text>
+              <text class="s" x="374" y="150" text-anchor="start">傷口接觸或</text>
+              <text class="s" x="374" y="166" text-anchor="start">吸入乾燥蚤糞</text>
+            </svg>
+            <figcaption>圖 10：地方性斑疹傷寒鼠－蚤－人傳播示意圖（依講義文字重繪）</figcaption>
+          </figure>
+          <figure class="diagram">
+            <svg viewBox="0 0 480 190" role="img" aria-label="跳蚤完全變態生活史示意圖">
+              <defs>
+                <marker id="ah-flea-life" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+                </marker>
+              </defs>
+              <rect class="b" x="8" y="75" width="90" height="40" rx="6"/>
+              <text x="53" y="100" text-anchor="middle">成蟲</text>
+              <rect class="b" x="130" y="10" width="90" height="40" rx="6"/>
+              <text x="175" y="35" text-anchor="middle">卵</text>
+              <rect class="b" x="260" y="75" width="90" height="40" rx="6"/>
+              <text x="305" y="100" text-anchor="middle">幼蟲</text>
+              <rect class="b" x="130" y="140" width="90" height="40" rx="6"/>
+              <text x="175" y="165" text-anchor="middle">蛹</text>
+              <line class="a" x1="98" y1="85" x2="132" y2="45" marker-end="url(#ah-flea-life)"/>
+              <text class="s" x="85" y="49" text-anchor="middle">吸血後 1–4 日產卵</text>
+              <line class="a" x1="220" y1="30" x2="270" y2="76" marker-end="url(#ah-flea-life)"/>
+              <text class="s" x="267" y="51" text-anchor="middle">2–12 日</text>
+              <line class="a" x1="290" y1="117" x2="222" y2="150" marker-end="url(#ah-flea-life)"/>
+              <text class="s" x="290" y="151" text-anchor="middle">7–100 日</text>
+              <line class="a" x1="130" y1="160" x2="80" y2="117" marker-end="url(#ah-flea-life)"/>
+              <text class="s" x="75" y="160" text-anchor="middle">1 週–1 年</text>
+              <text class="s" x="405" y="95" text-anchor="middle">各階段天數</text>
+              <text class="s" x="405" y="111" text-anchor="middle">對應見 p.212</text>
+            </svg>
+            <figcaption>圖 11：跳蚤生活史示意圖（依講義文字重繪）</figcaption>
+          </figure>
+        </div>
+
+        <details class="detail-box">
+          <summary>展開細節：菌栓、印度鼠蚤 vs 貓蚤照片與叮咬處置</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>斑疹傷寒臨床</strong>：頭痛、惡寒、發燒、軀幹斑疹；鼠疫防治則包含滅鼠、滅蚤、檢疫與預防注射。</li>
+              <li><strong>跳蚤叮咬處置</strong>：紅腫癢數日，抓破易感染；寵物可致跳蚤過敏性皮膚炎 (FAD)。處理可用冷敷、薄荷油或綠油精，特別敏感者使用 hydrocortisone。</li>
+              <li><strong>居家防治細節</strong>：防野生動物進屋、每天檢查寵物與跳蚤梳、吸塵降濕、噴灑動物棲息處殺幼蟲、寵物使用低毒除蚤藥、外出噴 DEET。</li>
+            </ul>
+            <div class="fig-grid">
+              <figure>
+                <img src="../../assets/vector-control/week-02/fig-10.png" alt="鼠疫桿菌在蚤前胃增殖形成菌栓" loading="lazy">
+                <figcaption>圖 12：鼠疫桿菌在蚤前胃形成菌栓（原 PPT p.191）</figcaption>
+              </figure>
+              <figure>
+                <img src="../../assets/vector-control/week-02/fig-11.png" alt="印度鼠蚤側面形態，無胸櫛齒與頰櫛齒" loading="lazy">
+                <figcaption>圖 13：印度鼠蚤（原 PPT p.209）</figcaption>
+              </figure>
+              <figure>
+                <img src="../../assets/vector-control/week-02/fig-12.png" alt="貓蚤側面形態，具明顯胸櫛齒與頰櫛齒" loading="lazy">
+                <figcaption>圖 14：貓蚤（原 PPT p.211）</figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+
+        <aside class="ai-note">
+          <p class="ai-note-head">
+            <span class="badge-ai">AI 補充</span>
+            <span class="ai-disclaimer">以下為 AI 補充的記憶對比，非原講義內容，有疑慮請自行查證</span>
+          </p>
+          <p>鼠疫 vs 地方性斑疹傷寒的「傳播機制」常一起考：鼠疫是菌栓堵住前胃，跳蚤<strong>邊吸邊吐</strong>（反流進傷口）；斑疹傷寒則是病原在腸道隨<strong>蚤糞</strong>排出，人抓癢時把蚤糞擦進叮咬傷口而感染。</p>
+        </aside>
+      </section>
+
+      <!-- 七、蝨類 -->
+      <section class="section" id="sec-louse">
+        <div class="section-head">
+          <h2>七、蝨類：形態、種類、疾病與防治</h2>
+          <span class="badge-source">含原 PPT p.226（其餘頁碼待確認）</span>
+        </div>
+
+        <ul>
+          <li><strong>通徵與三種人蝨</strong>：專性寄生昆蟲（約 500 多種），背腹扁平、無翅、刺吸式口器、足端單爪。
+            <ul>
+              <li><strong>頭蝨</strong>（2–4 mm）：寄生於頭髮；靠頭部接觸、共用梳子傳播。</li>
+              <li><strong>體蝨</strong>（2–4 mm）：棲息於衣服接縫與體毛（吸血時才到皮膚）；靠衣被傳播，為<strong>主要疾病病媒</strong>。</li>
+              <li><strong>陰蝨</strong>（1.5–2 mm，螃蟹狀）：寄生陰毛、腋毛、睫毛；主要經性接觸傳播。</li>
+            </ul>
+          </li>
+          <li><strong>體蝨傳播的三種疾病</strong>：<strong>流行性斑疹傷寒</strong>（<code>Rickettsia prowazekii</code>，死亡率 10–60%）、<strong>戰壕熱</strong>（<code>Bartonella</code>）、<strong>回歸熱</strong>（<code>Borrelia</code>）。感染途徑為擠破蝨子或蝨糞污染傷口，治療可用 doxycycline 等抗生素。</li>
+          <li><strong>防治與推估技巧</strong>：頭蝨用專用洗髮乳並於 8–12 小時後密梳、7–10 天再用藥一次（同住者同治）；體蝨與陰蝨衣物以 <strong>55–60℃ 熱水燙洗 30 分鐘</strong>，陰蝨須剃毛並性伴侶同治。</li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：蟲卵距離推估感染時間與三種人蝨形態圖</summary>
+          <div class="detail-body">
+            <p>雌蝨會將卵產在緊貼頭皮的毛髮根部。因頭髮平均每月生長約 <strong>1.27 cm</strong>，檢視蟲卵（蟣子）距離頭皮的公分數，即可反推大致感染時間（距離愈遠代表感染愈久）。</p>
+            <figure>
+              <img src="../../assets/vector-control/week-02/fig-13.png" alt="頭蝨、體蝨、陰蝨三種人蝨外觀比較" loading="lazy">
+              <figcaption>圖 15：頭蝨、體蝨、陰蝨外觀比較（原 PPT p.226）</figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      <!-- 綜合比較表 -->
+      <section class="section" id="sec-compare">
+        <div class="section-head">
+          <h2>綜合比較表：蟎・蜱・蚤・蝨</h2>
+          <span class="badge-source">全份講義總整</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>類群</th><th>病原／疾病</th><th>主要病媒</th><th>防治重點</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>蟎</th>
+                <td>恙蟲病（<code>Orientia tsutsugamushi</code>）；疥瘡、過敏、皮膚炎為蟎本身危害</td>
+                <td>地里恙蟎幼蟲；疥蟎、塵蟎、蠕形蟎、熱帶禽蟎</td>
+                <td>除草翻土滅鼠、DEET；疥瘡全體同治；塵蟎控濕 &lt;50% 與 60℃ 熱洗</td>
+              </tr>
+              <tr>
+                <th>蜱</th>
+                <td>萊姆病（<code>Borrelia</code>）、SFTS（病毒）、巴貝氏蟲病（<code>Babesia</code>）、HGA／HME</td>
+                <td>硬蜱屬、長角血蜱、扇頭蜱等</td>
+                <td>長袖長褲、DEET／Picaridin、鑷子夾口器摘除、就醫並說明蜱咬史</td>
+              </tr>
+              <tr>
+                <th>蚤</th>
+                <td>鼠疫（<code>Y. pestis</code>）、地方性斑疹傷寒（<code>R. typhi</code>）、貓蚤立克次體病（<code>R. felis</code>）</td>
+                <td>印度鼠蚤、貓蚤</td>
+                <td><strong>先滅蚤再滅鼠</strong>；吸塵降濕；寵物定期除蚤</td>
+              </tr>
+              <tr>
+                <th>蝨</th>
+                <td>流行性斑疹傷寒（<code>R. prowazekii</code>）、戰壕熱（<code>Bartonella</code>）、回歸熱（<code>Borrelia</code>）</td>
+                <td>體蝨（頭蝨、陰蝨造成蝨病搔癢）</td>
+                <td>55–60℃ 熱水燙洗 30 分鐘、專用藥劑＋密梳、同住者／伴侶同治</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 術語表 -->
+      <section class="section" id="sec-glossary">
+        <div class="section-head">
+          <h2>術語表</h2>
+          <span class="badge-source">全份講義核心名詞</span>
+        </div>
+
+        <details class="detail-box" open>
+          <summary>展開／收合完整術語對照（蟎類 10 則 + 蜱・蚤・蝨 10 則）</summary>
+          <div class="detail-body">
+            <h3>蟎類術語</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>English / 學名</th><th>中文</th><th>完整解釋</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td lang="en">eschar</td><th>焦痂</th><td>恙蟲病幼蟎螫口處形成的無痛性黑色潰瘍（見於 50–80% 患者）</td></tr>
+                  <tr><td lang="en">typhus island</td><th>流行島</th><td>雜草環境中鼠類與恙蟎共同維持的局部疫區</td></tr>
+                  <tr><td lang="en">Orientia tsutsugamushi</td><th>恙蟲病立克次體</th><td>專性細胞內寄生病原，對四環黴素與氯黴素敏感</td></tr>
+                  <tr><td lang="en">transovarial transmission</td><th>經卵傳遞</th><td>病原由帶菌母體直接傳遞至下一代卵中</td></tr>
+                  <tr><td lang="en">external digestion</td><th>外消化</th><td>恙蟎幼蟲注入唾液消化宿主組織後再吸食的取食方式</td></tr>
+                  <tr><td lang="en">crusted scabies</td><th>結痂型（挪威）疥瘡</th><td>好發於免疫低下者，蟲數可達數千、傳染力極強</td></tr>
+                  <tr><td lang="en">Der p 1</td><th>歐洲室塵蟎主要過敏原</th><td>WHO 致敏閾值為每克塵埃 2 µg（或 100 隻塵蟎）</td></tr>
+                  <tr><td lang="en">HEPA</td><th>高效濾網</th><td>塵蟎物理防治用吸塵器過濾規格</td></tr>
+                  <tr><td lang="en">Demodex</td><th>蠕形蟎</th><td>頭朝下寄生於人類毛囊與皮脂腺的細長蟎類</td></tr>
+                  <tr><td lang="en">Ornithonyssus bursa</td><th>熱帶禽蟎</th><td>寄生於鳥巢、夜間爬入室內叮人造成衣物邊緣劇癢的鳥蟎</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>蜱・蚤・蝨術語</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>English / 學名</th><th>中文</th><th>完整解釋</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td lang="en">hypostome</td><th>口下板</th><td>蜱口器中央具逆齒的構造，用於牢牢固定於宿主皮膚</td></tr>
+                  <tr><td lang="en">Haller's organ</td><th>哈氏器</th><td>蜱第 1 對足跗節上的感覺器官，可偵測氣味與溫濕度</td></tr>
+                  <tr><td lang="en">co-feeding</td><th>共餵傳播</th><td>相鄰吸血的蜱共享唾液產物，使病原直接水平擴散</td></tr>
+                  <tr><td lang="en">transstadial transmission</td><th>跨蟲期傳播</th><td>病原隨蟲體蛻皮發育而保留至下一蟲期</td></tr>
+                  <tr><td lang="en">erythema migrans</td><th>遊走性紅斑</th><td>萊姆病初期（3–30 天）出現的擴散性紅斑</td></tr>
+                  <tr><td lang="en">tick paralysis</td><th>蜱麻痺症</th><td>雌蜱唾液毒素引起的上行性麻痺（非病原感染，摘除後恢復）</td></tr>
+                  <tr><td lang="en">Xenopsylla cheopis</td><th>印度鼠蚤</th><td>鼠疫與地方性斑疹傷寒的主要病媒（無胸、頰櫛齒）</td></tr>
+                  <tr><td lang="en">flea allergy dermatitis</td><th>跳蚤過敏性皮膚炎</th><td>寵物被跳蚤叮咬後誘發的過敏性皮膚反應</td></tr>
+                  <tr><td lang="en">Pediculosis</td><th>蝨病</th><td>頭蝨、體蝨或陰蝨寄生引起的皮膚搔癢症</td></tr>
+                  <tr><td lang="en">trench fever</td><th>戰壕熱</th><td>由體蝨傳播（<code>Bartonella</code>）、通常非致死的熱病</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 考前必背 -->
+      <section class="section must-know" id="sec-must-know">
+        <div class="section-head">
+          <h2>考前必背<span class="seal">必背</span></h2>
+          <span class="badge-source">核心考點</span>
+        </div>
+        <ol>
+          <li><strong>恙蟲病</strong>：地里恙蟎<strong>幼蟲（6 足）</strong>叮人並經卵傳遞；焦痂 + 高燒 + 軀幹起疹；四環黴素治療；<strong>不人傳人</strong>。</li>
+          <li><strong>疥瘡</strong>：人疥蟎鑽入角質層；指縫/手腕/腋窩/外生殖器好發；<strong>20% KOH 刮屑鏡檢確診</strong>；<strong>全體接觸者同治</strong>。</li>
+          <li><strong>塵蟎</strong>：WHO 致敏門檻 <strong>100 隻/克塵</strong> 或 2 µg Der p 1；濕度控制 <strong>&lt; 50%</strong>；<strong>60℃</strong> 熱水洗寢具。</li>
+          <li><strong>蜱</strong>：硬蜱背觀可見顎體（軟蜱不可見）；<strong>96% 屬三寄主型</strong>；關鍵構造為<strong>口下板（逆齒）</strong>、<strong>哈氏器（第 1 對足）</strong>與<strong>共餵傳播</strong>。</li>
+          <li><strong>蜱媒病</strong>：萊姆病（台灣 17 例全為境外移入；叮咬 24–48 小時後釋菌）、SFTS（第四類法定傳染病，中 5.88% / 日 18.06% / 韓 21.18%）、巴貝氏蟲病、HGA／HME。</li>
+          <li><strong>蚤</strong>：鼠疫（前胃<strong>菌栓</strong>反覆叮咬）、地方性斑疹傷寒（<strong>蚤糞</strong>污染傷口，台南最多）；防治鐵則<strong>先滅蚤再滅鼠</strong>。</li>
+          <li><strong>蝨</strong>：僅<strong>體蝨</strong>傳播流行性斑疹傷寒、戰壕熱、回歸熱；頭蝨/陰蝨需密梳/剃毛並<strong>55–60℃ 熱水燙洗 30 分鐘</strong>、同住者或伴侶同治。</li>
+        </ol>
+      </section>
+
+      <!-- 自我測驗 -->
+      <section class="section quiz" id="sec-quiz">
+        <div class="section-head">
+          <h2>自我測驗</h2>
+          <span class="badge-source">先想答案，再點開核對</span>
+        </div>
+        <details>
+          <summary>Q1：恙蟎生活史共有幾期？哪一期會叮咬人類並傳播恙蟲病？</summary>
+          <p>共七期（卵、次卵、幼蟎、前若蟎、次若蟎、三若蟎、成蟎）；僅<strong>幼蟎（6 足）</strong>具寄生性會叮人，若蟎與成蟎（8 足）在地表自由生活。</p>
+        </details>
+        <details>
+          <summary>Q2：為什麼環境防治時強調「滅鼠前必須先滅蚤」？</summary>
+          <p>老鼠死亡後，身上的跳蚤（如印度鼠蚤）會離開死鼠尋找新的溫血宿主（人類）吸血，反而大幅增加人被叮咬與感染鼠疫或地方性斑疹傷寒的風險。</p>
+        </details>
+        <details>
+          <summary>Q3：疥瘡如何確診？為什麼常要求全家或同住者同時治療？</summary>
+          <p>於皮疹隧道刮取皮屑加 <strong>20% KOH</strong> 顯微鏡鏡檢找尋蟲體或卵；因疥瘡主要靠直接皮膚接觸傳染且初次感染潛伏期長達 2–6 週，無症狀者也可能已帶蟲，故須全體同治以防乒乓傳染。</p>
+        </details>
+        <details>
+          <summary>Q4：硬蜱中約 96% 屬於哪一種寄主型？這對生活史有何意義？</summary>
+          <p><strong>三寄主型</strong>：幼蜱、若蜱與成蜱每次吸血前各換一次宿主（常由小型鼠類換至中大型哺乳動物），搭配跨蟲期傳播即可將病原在不同物種間擴散。</p>
+        </details>
+        <details>
+          <summary>Q5：台灣萊姆病的本土與境外病例現況為何？被蜱叮咬多久後較易釋放病原菌？</summary>
+          <p>台灣 2007–2020 年共 17 例，<strong>全為境外移入</strong>（其中美國 11 例），尚未證實本土病例；帶菌硬蜱通常在持續叮咬約 <strong>24–48 小時</strong>後才釋出伯氏疏螺旋體，因此及早以鑷子正確摘除至關重要。</p>
+        </details>
+      </section>
+
+      <footer class="note-footer">
+        <a href="../../index.html">← 返回課程複習講義目錄</a>
+        <a href="#sec-goals">回到頂部 ↑</a>
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="../../js/notes.js"></script>
 </body>
 </html>

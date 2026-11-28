@@ -3,72 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>【科目】Week XX【主題】｜課程重點簡報</title>
-  <link rel="stylesheet" href="../../css/slides.css">
+  <title>【科目】Week XX【主題】｜課程複習講義</title>
+  <link rel="stylesheet" href="../../css/notes.css">
 </head>
 <body>
+  <div class="note-shell">
 
-  <section class="slide cover">
-    <div class="titles">
-      <h1>Week XX:【主題】</h1>
-      <p class="hint">按 ← → 或滑動翻頁</p>
-    </div>
-    <p class="course">【科目名稱】</p>
-  </section>
+    <!-- 左側粘性目錄 + 一鍵展開/收合 -->
+    <aside class="toc" aria-label="章節目錄">
+      <div class="toc-head">
+        <a class="toc-back" href="../../index.html">← 返回目錄</a>
+        <p class="toc-course">【科目名稱】・Week XX</p>
+      </div>
+      <div class="toc-actions">
+        <button id="toggle-all-details" class="btn-toggle" type="button" aria-expanded="false">全部展開細節</button>
+      </div>
+      <p class="toc-title">章節目錄</p>
+      <ul class="toc-list">
+        <li><a href="#sec-goals">本週學習目標</a></li>
+        <li><a href="#sec-1">一、【核心概念名稱】</a></li>
+        <li><a href="#sec-compare">綜合比較表</a></li>
+        <li><a href="#sec-glossary">術語表</a></li>
+        <li><a href="#sec-must-know">考前必背</a></li>
+        <li><a href="#sec-quiz">自我測驗</a></li>
+      </ul>
+    </aside>
 
-  <section class="slide">
-    <h2>本週學習目標</h2>
-    <ul>
-      <li>【】</li>
-    </ul>
-    <span class="source">原 PPT p.【】</span>
-  </section>
+    <!-- 右側和紙閱讀主欄 -->
+    <main class="note-main">
+      <header class="note-header">
+        <div class="titles">
+          <p class="eyebrow">【Subject English】・Week XX</p>
+          <h1>Week XX:【主題】</h1>
+          <p class="sub">【一句話副標題：本週涵蓋範圍】</p>
+          <p class="meta">依課程講義整理・個人學習筆記，非官方教材</p>
+        </div>
+        <p class="course">【科目名稱】</p>
+      </header>
 
-  <section class="slide concept">
-    <h2>【概念名稱】(English Term)</h2>
-    <ul>
-      <li>【】</li>
-    </ul>
-    <span class="source">原 PPT p.【】–【】</span>
-  </section>
+      <section class="section" id="sec-goals">
+        <div class="section-head">
+          <h2>本週學習目標</h2>
+          <span class="badge-source">原 PPT p.【】–【】</span>
+        </div>
+        <ul>
+          <li>【目標 1】</li>
+          <li>【目標 2】</li>
+        </ul>
+      </section>
 
-  <section class="slide">
-    <h2>術語表</h2>
-    <table>
-      <tr><th>English</th><th>中文</th><th>一句話解釋</th></tr>
-      <tr><td>【】</td><td>【】</td><td>【】</td></tr>
-    </table>
-  </section>
+      <section class="section" id="sec-1">
+        <div class="section-head">
+          <h2>一、【核心概念名稱】 (English Term)</h2>
+          <span class="badge-source">原 PPT p.【】–【】</span>
+        </div>
 
-  <!-- 有圖版型:需要附圖時,把概念投影片改成這個格式(見 CLAUDE.md 第 6 節) -->
-  <!--
-  <section class="slide concept with-figure">
-    <h2>【概念名稱】</h2>
-    <ul><li>【】</li></ul>
-    <figure>
-      <img src="../../assets/【科目】/week-XX/fig-01.webp" alt="【描述圖片內容】" loading="lazy">
-      <figcaption>圖 1:【一句話說明】</figcaption>
-    </figure>
-    <span class="source">原 PPT p.【】</span>
-  </section>
-  -->
+        <!-- 主幹層：快速掃描核心定義、公式結論與考點 -->
+        <ul>
+          <li><strong>核心定義</strong>：【完整繁體中文說明】</li>
+          <li><strong>關鍵結論</strong>：【條件、公式結果或考點】</li>
+        </ul>
 
-  <section class="slide must-know">
-    <h2>考前必背<span class="seal">必背</span></h2>
-    <ol>
-      <li>【】</li>
-    </ol>
-  </section>
+        <!-- 細節層：推導過程、例題詳解、邊界條件 -->
+        <details class="detail-box">
+          <summary>展開細節：推導過程與邊界條件</summary>
+          <div class="detail-body">
+            <p>【完整步驟、例題計算或例外情況】</p>
+            <div class="formula">【公式或步驟推導（選用）】</div>
+          </div>
+        </details>
 
-  <section class="slide quiz">
-    <h2>自我測驗</h2>
-    <details>
-      <summary>Q1:【問題】</summary>
-      <p>【答案】</p>
-    </details>
-    <p><a href="../../index.html">返回目錄</a></p>
-  </section>
+        <!-- AI 補充：非原講義內容，務必標明來源為 AI 並提醒查證（無補充需求時可刪除） -->
+        <aside class="ai-note">
+          <p class="ai-note-head">
+            <span class="badge-ai">AI 補充</span>
+            <span class="ai-disclaimer">以下為 AI 補充的直覺說明／推導橋接，非原講義內容，有疑慮請自行查證</span>
+          </p>
+          <p>【AI 補充內容】</p>
+        </aside>
 
-  <script src="../../js/slides.js"></script>
+        <!-- 附圖處理三選一：
+             1) 已有現成圖片：使用 <figure><img ...><figcaption>...</figcaption></figure>
+             2) 流程/架構/概念圖：改用表格、<pre class="flow-text"> 或 <figure class="diagram"><svg ...>
+             3) 精確原圖但無檔案：直接改用下方 .ref-ppt 提示卡（不要留破圖或 TODO） -->
+        <div class="ref-ppt">
+          <span class="ref-ppt-tag">[建議回看原 PPT p.XX]</span>
+          <span>【說明此圖主題、結構辨識重點與考點提示】</span>
+        </div>
+      </section>
+
+      <section class="section" id="sec-compare">
+        <div class="section-head">
+          <h2>綜合比較表</h2>
+          <span class="badge-source">原 PPT p.【】–【】</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>項目</th><th>【A】</th><th>【B】</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>【比較維度】</th><td>【】</td><td>【】</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="sec-glossary">
+        <div class="section-head">
+          <h2>術語表</h2>
+          <span class="badge-source">全份講義</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>English</th><th>中文</th><th>完整解釋</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="en">【Term】</td><th>【中文】</th><td>【解釋】</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section must-know" id="sec-must-know">
+        <div class="section-head">
+          <h2>考前必背<span class="seal">必背</span></h2>
+          <span class="badge-source">核心考點</span>
+        </div>
+        <ol>
+          <li>【必背重點 1】</li>
+          <li>【必背重點 2】</li>
+        </ol>
+      </section>
+
+      <section class="section quiz" id="sec-quiz">
+        <div class="section-head">
+          <h2>自我測驗</h2>
+          <span class="badge-source">重點檢核</span>
+        </div>
+        <details>
+          <summary>Q1:【問題】</summary>
+          <p>【答案與解析（原 PPT p.XX）】</p>
+        </details>
+      </section>
+
+      <footer class="note-footer">
+        <a href="../../index.html">← 返回課程複習講義目錄</a>
+        <a href="#sec-goals">回到頂部 ↑</a>
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="../../js/notes.js"></script>
 </body>
 </html>

@@ -1,0 +1,778 @@
+:root {
+  --paper: #f3f0e8;
+  --ink: #2e2e2b;
+  --indigo: #3d5a6c;
+  --sage: #8d9b7e;
+  --sakura: #ead3cf;
+  --seal: #b8433a;
+  --muted: #7a776d;
+  --line: #d9d3c4;
+  --card: #faf8f3;
+  --serif: "Noto Serif TC", "Songti TC", "Source Han Serif TC", PMingLiU, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.85;
+  font-size: 1.0625rem;
+  letter-spacing: 0.02em;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--indigo);
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.4;
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin: 1.5rem 0 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+p {
+  margin: 0.7rem 0;
+}
+
+ul, ol {
+  padding-left: 1.35rem;
+  margin: 0.6rem 0;
+}
+
+li {
+  margin: 0.5rem 0;
+}
+
+li::marker {
+  color: var(--sage);
+}
+
+strong, b {
+  color: var(--indigo);
+  font-weight: 600;
+}
+
+a {
+  color: var(--indigo);
+}
+
+code {
+  font-family: var(--mono);
+  background: var(--sakura);
+  padding: 0.05em 0.35em;
+  border-radius: 2px;
+  font-size: 0.92em;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+/* ===== 單頁長文講義：雙欄外殼（左側粘性目錄 + 右側閱讀主欄） ===== */
+.note-shell {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.toc {
+  position: sticky;
+  top: 1.5rem;
+  padding: 1.2rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.88rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+
+.toc-head {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.8rem;
+}
+
+.toc-back {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 0.45rem;
+}
+
+.toc-back:hover {
+  text-decoration: underline;
+}
+
+.toc-course {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.toc-actions {
+  margin-bottom: 0.9rem;
+}
+
+.btn-toggle {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--sage);
+  background: var(--paper);
+  color: var(--indigo);
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-toggle:hover {
+  background: var(--sakura);
+}
+
+.toc-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-list li {
+  margin: 0.2rem 0;
+}
+
+.toc-list a {
+  display: block;
+  padding: 0.25rem 0.55rem;
+  border-left: 2px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.45;
+}
+
+.toc-list a:hover {
+  color: var(--indigo);
+  border-left-color: var(--sage);
+}
+
+.toc-list a.active {
+  color: var(--indigo);
+  font-weight: 600;
+  border-left-color: var(--indigo);
+  background: var(--paper);
+}
+
+.note-main {
+  min-width: 0;
+  max-width: 52rem;
+}
+
+/* ===== 講義頁首 ===== */
+.note-header {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 0.8rem 0 2.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.note-header .titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.sub {
+  margin: 0.9rem 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.course {
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  color: var(--muted);
+  letter-spacing: 0.35em;
+  margin: 0;
+  border-left: 1px solid var(--sage);
+  padding-left: 1rem;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* ===== 章節與來源標籤 ===== */
+.section {
+  padding: 2.3rem 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 2.8rem;
+  height: 1px;
+  background: var(--sage);
+  margin-top: 0.6rem;
+}
+
+.badge-source {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0.12rem 0.5rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ===== 細節摺疊區 (<details class="detail-box">) ===== */
+details.detail-box {
+  margin: 1.15rem 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sage);
+  border-radius: 2px;
+  padding: 0.7rem 1rem;
+}
+
+details.detail-box > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--indigo);
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.98rem;
+}
+
+details.detail-box > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.detail-box > summary::before {
+  content: "▸";
+  color: var(--sage);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+details.detail-box[open] > summary::before {
+  content: "▾";
+}
+
+.detail-body {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.96rem;
+}
+
+.detail-body > :first-child {
+  margin-top: 0;
+}
+
+.detail-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ===== AI 補充區塊（嚴格區隔原講義與 AI 內容） ===== */
+.ai-note {
+  margin: 1.15rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sakura);
+  border-radius: 2px;
+  font-size: 0.95rem;
+}
+
+.ai-note-head {
+  margin: 0 0 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.badge-ai {
+  display: inline-block;
+  padding: 0.08rem 0.48rem;
+  background: var(--sakura);
+  color: var(--indigo);
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.ai-disclaimer {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ai-note > :last-child {
+  margin-bottom: 0;
+}
+
+/* ===== 降摩擦附圖：建議回看原 PPT 提示卡 ===== */
+.ref-ppt {
+  margin: 1.15rem 0;
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  border: 1px dashed var(--sage);
+  border-radius: 2px;
+  font-size: 0.93rem;
+}
+
+.ref-ppt-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--indigo);
+  margin-right: 0.45rem;
+}
+
+/* ===== 公式與文字流程圖 ===== */
+.formula,
+.flow-text {
+  margin: 0.95rem 0;
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--indigo);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+/* ===== 圖片與 SVG 示意圖 ===== */
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.2rem;
+  margin: 1.2rem 0;
+}
+
+figure {
+  margin: 1.2rem 0;
+}
+
+.fig-grid figure {
+  margin: 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 24rem;
+  object-fit: contain;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0.6rem;
+}
+
+figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.diagram {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0.85rem;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg text {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+svg .s {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+
+svg .b {
+  fill: var(--paper);
+  stroke: var(--sage);
+  stroke-width: 1.5;
+}
+
+svg .hl {
+  fill: var(--sakura);
+  stroke: var(--indigo);
+}
+
+svg .c0 {
+  fill: var(--card);
+  stroke: var(--indigo);
+}
+
+svg .c1 {
+  fill: var(--sakura);
+  stroke: var(--sage);
+}
+
+svg .c2 {
+  fill: var(--paper);
+  stroke: var(--indigo);
+  stroke-dasharray: 4 3;
+}
+
+svg .a {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ===== 表格 ===== */
+.table-scroll {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--indigo);
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--sage);
+  background: var(--card);
+}
+
+tbody th {
+  color: var(--indigo);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== 考前必背（朱印紅僅限此區塊與印章使用） ===== */
+.must-know {
+  background: var(--card);
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--line);
+  margin: 1.5rem 0;
+}
+
+.must-know li::marker {
+  color: var(--seal);
+  font-weight: 700;
+}
+
+.seal {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.7rem;
+  padding: 0.12rem 0.42rem;
+  background: var(--seal);
+  color: var(--card);
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  line-height: 1.4;
+}
+
+/* ===== 自我測驗 ===== */
+.quiz details {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+
+.quiz summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.quiz details p {
+  margin: 0.6rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--sakura);
+}
+
+.note-footer {
+  padding-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* ===== 首頁：最近新增 + 全部筆記（延用既有樣式） ===== */
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4.5rem 2rem;
+}
+
+.page h1 {
+  margin-bottom: 1rem;
+}
+
+.lead {
+  margin: 0 0 0.5rem;
+}
+
+.stats {
+  margin: 0 0 3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.recent,
+.all-notes {
+  margin: 0 0 3.5rem;
+}
+
+.recent h2::after,
+.all-notes h2::after {
+  content: "";
+  display: block;
+  width: 2.8rem;
+  height: 1px;
+  background: var(--sage);
+  margin-top: 0.6rem;
+}
+
+.week-list {
+  list-style: none;
+  padding: 0;
+}
+
+.week-list a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.week-list a:hover {
+  color: var(--indigo);
+  padding-left: 0.5rem;
+}
+
+.week-list .date {
+  min-width: 6.5rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.week-list .title {
+  flex: 1;
+}
+
+.week-list .tag {
+  padding: 0 0.6rem;
+  border-radius: 2px;
+  background: var(--sakura);
+  font-size: 0.75rem;
+  color: var(--indigo);
+}
+
+details.subject {
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+details.subject summary {
+  display: flex;
+  align-items: baseline;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--indigo);
+}
+
+details.subject summary::-webkit-details-marker {
+  display: none;
+}
+
+details.subject summary::after {
+  content: "＋";
+  margin-left: 1rem;
+  color: var(--sage);
+}
+
+details.subject[open] summary::after {
+  content: "－";
+}
+
+details.subject .count {
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+details.subject .week-list {
+  margin: 0.8rem 0 0;
+}
+
+/* ===== 響應式調整 ===== */
+@media (max-width: 960px) {
+  .note-shell {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+
+  .toc {
+    position: static;
+    max-height: none;
+  }
+
+  .toc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.25rem 0.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .note-header {
+    flex-direction: column-reverse;
+    gap: 1rem;
+  }
+
+  .course {
+    writing-mode: horizontal-tb;
+    border-left: 0;
+    padding-left: 0;
+    letter-spacing: 0.15em;
+  }
+
+  .must-know {
+    padding: 1.4rem 1.1rem;
+  }
+}
+
+/* ===== 列印友善 ===== */
+@media print {
+  .toc,
+  .note-footer {
+    display: none;
+  }
+
+  .note-shell {
+    display: block;
+    padding: 0;
+  }
+
+  .note-main {
+    max-width: none;
+  }
+
+  .section,
+  details.detail-box,
+  .ai-note,
+  .ref-ppt,
+  figure {
+    break-inside: avoid;
+  }
+}

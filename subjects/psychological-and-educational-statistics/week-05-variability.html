@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>心理與教育統計 Week 05 變異量數｜課程複習講義</title>
+  <link rel="stylesheet" href="../../css/notes.css">
+</head>
+<body>
+  <div class="note-shell">
+
+    <aside class="toc" aria-label="章節目錄">
+      <div class="toc-head">
+        <a class="toc-back" href="../../index.html">← 返回目錄</a>
+        <p class="toc-course">心理與教育統計・Week 05</p>
+      </div>
+      <div class="toc-actions">
+        <button id="toggle-all-details" class="btn-toggle" type="button" aria-expanded="false">全部展開細節</button>
+      </div>
+      <p class="toc-title">章節目錄</p>
+      <ul class="toc-list">
+        <li><a href="#sec-intro">一、為什麼需要變異量數</a></li>
+        <li><a href="#sec-range">二、全距 (Range)</a></li>
+        <li><a href="#sec-iqr">三、四分位全距 (IQR)</a></li>
+        <li><a href="#sec-mad">四、平均離差與平均絕對離差</a></li>
+        <li><a href="#sec-var-sd">五、變異數、標準差與自由度</a></li>
+        <li><a href="#sec-boxplot">六、箱型圖／盒鬚圖 (Boxplot)</a></li>
+        <li><a href="#sec-compare">綜合比較表：尺度與分配選擇</a></li>
+        <li><a href="#sec-glossary">術語表</a></li>
+        <li><a href="#sec-must-know">考前必背</a></li>
+        <li><a href="#sec-quiz">自我測驗</a></li>
+      </ul>
+    </aside>
+
+    <main class="note-main">
+      <header class="note-header">
+        <div class="titles">
+          <p class="eyebrow">Psychological and Educational Statistics・Week 05</p>
+          <h1>Week 05:Ch5 變異量數 (Measures of Variability)</h1>
+          <p class="sub">全距、四分位全距 (IQR)、平均絕對離差、變異數與標準差（含 N−1 與自由度）、箱型圖</p>
+          <p class="meta">授課教師：輔導與諮商學系 張泰銓・個人學習筆記，非官方教材</p>
+        </div>
+        <p class="course">心理與教育統計</p>
+      </header>
+
+      <!-- 一、為什麼需要變異量數 -->
+      <section class="section" id="sec-intro">
+        <div class="section-head">
+          <h2>一、為什麼需要變異量數</h2>
+          <span class="badge-source">原 PPT p.1–5</span>
+        </div>
+
+        <ul>
+          <li><strong>集中趨勢指標的缺點 (p.2–3)</strong>：只看平均數等集中趨勢指標，無法反映資料彼此之間的分散程度。</li>
+          <li><strong>變異性 (Variability)／分散程度 (Dispersion) 定義 (p.4)</strong>：指在分配中的分數彼此之間的差異、分散程度有多大（亦即分數與集中趨勢量數之間存在多大的差距）。
+            <ul>
+              <li>分數彼此差距愈大（與集中趨勢量數差距愈大）→ 分配中的<strong>變異愈大</strong>。</li>
+              <li>分數彼此差距愈小（與集中趨勢量數差距愈小）→ 分配中的<strong>變異性愈小</strong>。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>資料組 (p.3)</th><th>觀察值</th><th>平均數 (Mean)</th><th>分散特性</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>組 A</th><td><code>-2, -1, 0, 1, 2</code></td><td><code>0</code></td><td>分數集中、變異小</td></tr>
+              <tr><th>組 B</th><td><code>-10, -5, 0, 5, 10</code></td><td><code>0</code></td><td>差異大，但集中趨勢量數與組 A 完全相同</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 二、全距 -->
+      <section class="section" id="sec-range">
+        <div class="section-head">
+          <h2>二、全距 (Range) — 5.1</h2>
+          <span class="badge-source">原 PPT p.6–7</span>
+        </div>
+
+        <ul>
+          <li><strong>公式</strong>：
+            <div class="formula">全距 (Range) = 資料最大值 − 資料最小值</div>
+          </li>
+          <li><strong>適用資料</strong>：可用於<strong>等距 (Interval)</strong>、<strong>比率 (Ratio)</strong> 資料。</li>
+          <li><strong>缺點</strong>：
+            <ul>
+              <li>極易受<strong>極端值（界外值, Outlier）</strong>影響，即統計量不穩定。</li>
+              <li>僅用到最大與最小兩個數，<strong>沒用到所有資料</strong>。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 三、四分位全距 -->
+      <section class="section" id="sec-iqr">
+        <div class="section-head">
+          <h2>三、四分位全距 (Interquartile Range, IQR) — 5.2</h2>
+          <span class="badge-source">原 PPT p.8–12</span>
+        </div>
+
+        <ul>
+          <li><strong>核心公式</strong>：
+            <div class="formula">IQR = Q₃ − Q₁</div>
+            意義：刪除頭尾各 25% 資料後，剩下中間 <strong>50%</strong> 資料的全距（p.11）。
+          </li>
+          <li><strong>三個四分位數定義 (p.9)</strong>：
+            <ul>
+              <li><code>Q₁</code>（第一四分位數）：比 25% (1/4) 資料大的數。</li>
+              <li><code>Q₂</code>（中位數, Median）：比 50% (1/2) 資料大的數。</li>
+              <li><code>Q₃</code>（第三四分位數）：比 75% (3/4) 資料大的數。</li>
+            </ul>
+          </li>
+          <li><strong>求法 (p.9)</strong>：資料由小到大排序後，以中位數為界分成前後兩半，各自再求中位數即得 <code>Q₁</code> 與 <code>Q₃</code>。</li>
+          <li><strong>優缺點與適用時機 (p.12)</strong>：
+            <ul>
+              <li>優點：<strong>唯一不受極端值影響</strong>的變異指標 → <strong>可用於偏態分配之等距、比率資料</strong>。</li>
+              <li>缺點：<strong>丟棄太多資料</strong>。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 460 175" role="img" aria-label="四分位數將次數分配切分為四個25%區間示意圖">
+            <line class="a" x1="30" y1="130" x2="430" y2="130"/>
+            <line class="a" x1="30" y1="130" x2="30" y2="20"/>
+            <path class="a" d="M 45 130 Q 230 -25 415 130"/>
+            <line class="a" x1="150" y1="130" x2="150" y2="62"/>
+            <line class="a" x1="230" y1="130" x2="230" y2="52"/>
+            <line class="a" x1="310" y1="130" x2="310" y2="62"/>
+            <text class="s" x="108" y="114" text-anchor="middle">25%</text>
+            <text class="s" x="190" y="102" text-anchor="middle">25%</text>
+            <text class="s" x="270" y="102" text-anchor="middle">25%</text>
+            <text class="s" x="352" y="114" text-anchor="middle">25%</text>
+            <text x="150" y="150" text-anchor="middle">Q₁</text>
+            <text x="230" y="150" text-anchor="middle">Q₂</text>
+            <text x="310" y="150" text-anchor="middle">Q₃</text>
+            <text class="s" x="230" y="168" text-anchor="middle">IQR = Q₃ − Q₁（中間 50% 資料的全距）</text>
+          </svg>
+          <figcaption>圖 1：四分位數與 IQR 範圍示意圖（示意圖，依原 PPT p.9、p.11 手繪圖重繪）</figcaption>
+        </figure>
+
+        <details class="detail-box">
+          <summary>展開細節：講義 IQR 計算範例（p.10）</summary>
+          <div class="detail-body">
+            <p>已排序資料（共 11 筆）：<code>1, 1, 2, 4, 5, 6, 7, 8, 9, 12, 25</code></p>
+            <ul>
+              <li>整體中位數（第 6 筆）：<code>Q₂ = 6</code></li>
+              <li>前半部 5 筆 <code>[1, 1, 2, 4, 5]</code> 之中位數：<code>Q₁ = 2</code></li>
+              <li>後半部 5 筆 <code>[7, 8, 9, 12, 25]</code> 之中位數：<code>Q₃ = 9</code></li>
+              <li>四分位全距：<code>IQR = Q₃ − Q₁ = 9 − 2 = 7</code></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 四、平均離差與平均絕對離差 -->
+      <section class="section" id="sec-mad">
+        <div class="section-head">
+          <h2>四、平均離差與平均絕對離差 — 5.3</h2>
+          <span class="badge-source">原 PPT p.13–15</span>
+        </div>
+
+        <ul>
+          <li><strong>為什麼不能直接用「平均離差」？(p.14)</strong>：離均差是指「各分數與平均數之差 (<code>Xᵢ − X̄</code>)」。由於所有離均差的總和永遠為零（<code>Σ(Xᵢ − X̄) = 0</code>），因此平均離差 <code>Σ(Xᵢ − X̄) / n</code> 永遠等於 0，無法區分變異大小。</li>
+          <li><strong>平均絕對離差 (p.15)</strong>：為抵銷正負號相消，取離均差的絕對值再平均：
+            <div class="formula">平均絕對離差 = Σ|Xᵢ − X̄| / n</div>
+          </li>
+          <li><strong>優缺點 (p.15)</strong>：容易理解且用到所有數值；但<strong>數學處理複雜</strong>（絕對值不易進行代數推導），且相較標準差<strong>對極端值較不敏感</strong>。</li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：離均差總和為零的數值示範（p.14）</summary>
+          <div class="detail-body">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>項目</th><th>X₁</th><th>X₂</th><th>X₃</th><th>X₄</th><th>X₅</th><th>平均 / 總和</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>分數 X</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>平均 = 6</td></tr>
+                  <tr><th>離均差 (Xᵢ − X̄)</th><td>-4</td><td>-2</td><td>0</td><td>2</td><td>4</td><td>總和 = 0、平均 = 0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 五、變異數與標準差 -->
+      <section class="section" id="sec-var-sd">
+        <div class="section-head">
+          <h2>五、變異數、標準差與自由度 — 5.4–5.7</h2>
+          <span class="badge-source">原 PPT p.16–26</span>
+        </div>
+
+        <h3>1. 樣本 vs 母體公式對照（p.17–18）</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>指標</th><th>樣本 (Sample)</th><th>母體 (Population)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>變異數 (Variance)</th>
+                <td><code>s² = Σ(Xᵢ − X̄)² / (N − 1)</code></td>
+                <td><code>σ² = Σ(X − μ)² / N_population</code></td>
+              </tr>
+              <tr>
+                <th>標準差 (Standard Deviation)</th>
+                <td><code>s = √s² = √[Σ(X − X̄)² / (N − 1)]</code></td>
+                <td><code>σ = √σ² = √[Σ(X − μ)² / N_population]</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>符號說明：<code>X</code> 為個別分數、<code>μ</code> 為母體平均數、<code>N_population</code> 為母體分數總數；概念上標準差即為「離均差分數」的平均數（p.17–18）。</p>
+
+        <h3>2. 為什麼樣本變異數要除以 N−1 而不是 N？（p.19–24）</h3>
+        <ul>
+          <li><strong>不偏估計值 (Unbiased estimator) 概念 (p.20)</strong>：把每次抽樣所獲得之樣本統計量取平均，若該平均剛好等於欲估計之母數，則稱該統計量為不偏估計值（例如多次抽樣樣本平均數 <code>X̄</code> 的平均等於 <code>μ</code>）。</li>
+          <li><strong>除以 N 會低估母群變異數 (p.21–22)</strong>：若樣本變異數直接除以 <code>N</code>，平均來說會<strong>低估</strong>母群變異數 <code>σ²</code>；因此必須改除以 <strong><code>N − 1</code>（自由度）</strong>才能成為不偏估計。</li>
+          <li><strong>自由度 (Degree of freedom, df) 定義 (p.23)</strong>：觀察值個數的調整值——當以樣本統計量來估計母體參數時，樣本中<strong>能自由變化或不受限制的資料個數</strong>，稱為該統計量的自由度。</li>
+        </ul>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 540 190" role="img" aria-label="不偏估計值概念示意圖：樣本除以N會低估母群變異數，改除以N減1則為不偏估計">
+            <defs>
+              <marker id="ah-stat-unbias" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <circle class="b c0" cx="105" cy="85" r="68"/>
+            <text x="105" y="68" text-anchor="middle" font-weight="600">母群 (Population)</text>
+            <text class="s" x="105" y="92" text-anchor="middle">母體變異數</text>
+            <text x="105" y="114" text-anchor="middle">σ² = Σ(X − μ)² / N</text>
+
+            <path class="a" d="M 155 32 Q 245 4 325 46" marker-end="url(#ah-stat-unbias)"/>
+            <text class="s" x="245" y="16" text-anchor="middle">抽樣 / 取樣 (Sampling)</text>
+
+            <circle class="b" cx="355" cy="70" r="34"/>
+            <text class="s" x="355" y="74" text-anchor="middle">樣本</text>
+
+            <rect class="b c2" x="412" y="22" width="118" height="58" rx="4"/>
+            <text class="s" x="471" y="43" text-anchor="middle">若除以 N：</text>
+            <text class="s" x="471" y="61" text-anchor="middle">Σ(X−X̄)² / N → 低估 σ²</text>
+
+            <rect class="b hl" x="412" y="100" width="118" height="64" rx="4"/>
+            <text class="s" x="471" y="122" text-anchor="middle">改除以 N−1 (df)：</text>
+            <text class="s" x="471" y="140" text-anchor="middle">Σ(X−X̄)² / (N−1)</text>
+            <text class="s" x="471" y="156" text-anchor="middle">→ 不偏估計 σ²</text>
+
+            <path class="a" d="M 412 132 Q 290 160 176 112" marker-end="url(#ah-stat-unbias)"/>
+            <text class="s" x="292" y="156" text-anchor="middle">多次抽樣取平均 = 母數 σ²</text>
+          </svg>
+          <figcaption>圖 2：抽樣與不偏估計值示意圖（示意圖，依原 PPT p.20–22 重繪）</figcaption>
+        </figure>
+
+        <h3>3. 變異數與標準差的共同點與各自特點（p.25–26）</h3>
+        <ul>
+          <li><strong>共同點 (p.25)</strong>：使用了所有資料值、可用於<strong>推論統計</strong>、<strong>易受極端值影響</strong>。</li>
+          <li><strong>變異數特點 (p.26)</strong>：統計假設檢定方法（例如<strong>變異數分析 ANOVA</strong>）會用到。</li>
+          <li><strong>標準差特點 (p.26)</strong>：<strong>單位與原始分數相同</strong>；反映分配中分數與平均數平均差異大小；可作為測量分數與平均數差距的單位（例如：多少分數落在平均數上下一個標準差內？）。</li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：樣本變異數手算表（p.17）與自由度受限證明（p.24）</summary>
+          <div class="detail-body">
+            <p><strong>【手算表】樣本資料 <code>X = [3, 5, 6, 8, 14]</code>，樣本平均 <code>X̄ = 7.2</code>（p.17）</strong></p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>項目</th><th>X₁</th><th>X₂</th><th>X₃</th><th>X₄</th><th>X₅</th><th>合計 / 結果</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>X</th><td>3</td><td>5</td><td>6</td><td>8</td><td>14</td><td>Mean = 7.2</td></tr>
+                  <tr><th>X − X̄</th><td>-4.2</td><td>-2.2</td><td>-1.2</td><td>0.8</td><td>6.8</td><td>Σ = 0</td></tr>
+                  <tr><th>(X − X̄)²</th><td>17.64</td><td>4.84</td><td>1.44</td><td>0.64</td><td>46.24</td><td>Σ = 70.8</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>註：原 PPT p.17 表格列至平方項；依公式接續可得 <code>s² = 70.8 / (5 − 1) = 17.7</code>、<code>s = √17.7 ≈ 4.21</code>。</p>
+
+            <p><strong>【自由度實例】為什麼前 4 個決定後，第 5 個就被鎖定？（p.24）</strong></p>
+            <p>因為樣本的離均差總和必定滿足 <code>Σ(Xᵢ − X̄) = 0</code>。在 <code>N = 5</code>、<code>Mean = 7.2</code> 下：</p>
+            <ul>
+              <li>組 1 離均差：<code>[-4.2, -2.2, -1.2, 0.8]</code> 確定後，第 5 個數必為 <code>6.8</code>（總和才為 0）。</li>
+              <li>組 2（<code>X = [1, 2, 7, 11, 14]</code>）離均差：<code>[-6.2, -4.2, -0.2, 3.8]</code> 確定後，第 5 個數同樣被迫為 <code>6.8</code>。</li>
+              <li>因此 5 個觀察值中，真正能自由變化的個數只有 <code>N − 1 = 4</code> 個，即 <code>df = N − 1</code>。</li>
+            </ul>
+            <p class="meta">註：原 PPT p.19 與 p.23 附有補充連結 <code>https://reurl.cc/eLgKNj</code> 與 <code>https://reurl.cc/VNgbrY</code> 供課後延伸參閱。</p>
+          </div>
+        </details>
+
+        <aside class="ai-note">
+          <p class="ai-note-head">
+            <span class="badge-ai">AI 補充</span>
+            <span class="ai-disclaimer">以下為 AI 補充的直覺說明，非原講義內容，有疑慮請自行查證</span>
+          </p>
+          <p>為什麼樣本變異數除以 <code>N</code> 會低估母群變異數？因為計算離均差時使用的是「<strong>樣本自己的平均數 X̄</strong>」，而不是「母體真正的平均數 μ」。數學上，一組數字到它「自己平均數」的平方距離總和永遠是最小的（比到其他任何中心點 μ 的平方和都小），所以分子 <code>Σ(X − X̄)²</code> 天生就偏小，如果分母還除以 <code>N</code> 就會系統性低估 <code>σ²</code>，改除以 <code>N − 1</code> 剛好能把這個偏小修正回來。</p>
+        </aside>
+      </section>
+
+      <!-- 六、箱型圖／盒鬚圖 -->
+      <section class="section" id="sec-boxplot">
+        <div class="section-head">
+          <h2>六、箱型圖／盒鬚圖 (Boxplot / Box-and-whiskers Plot) — 5.8</h2>
+          <span class="badge-source">原 PPT p.28–30</span>
+        </div>
+
+        <ul>
+          <li><strong>箱子結構</strong>：由 <code>Q₁</code>（箱左／下緣）、<code>Q₂</code>（箱內中位數線）、<code>Q₃</code>（箱右／上緣）構成，箱長即為 <code>IQR = Q₃ − Q₁</code>。</li>
+          <li><strong>允許範圍（界內判斷界線）(p.29)</strong>：
+            <div class="formula">允許範圍 = (Q₁ − 1.5 × IQR, Q₃ + 1.5 × IQR)</div>
+          </li>
+          <li><strong>鬚的端點 (Whiskers) (p.30)</strong>：不是直接畫到允許範圍的上下限數字，而是畫到<strong>實際資料在允許範圍內的最大值與最小值</strong>。</li>
+          <li><strong>界外值 (Outlier) (p.30)</strong>：超過允許範圍上下限的實際觀察值，單獨標記於鬚外。</li>
+          <li><strong>偏態判斷 (p.30)</strong>：可由盒內中位數線位置、兩側鬚長與界外值方向判斷分配為正偏或負偏（例題中右鬚與界外值向右延伸，屬於<strong>正偏</strong>）。</li>
+        </ul>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 600 185" role="img" aria-label="講義例題箱型圖：Q1=2、Q2=6、Q3=9，鬚端為1與12，允許範圍-8.5至19.5，界外值為25">
+            <!-- 數線 -->
+            <line class="a" x1="30" y1="120" x2="570" y2="120"/>
+            <!-- 允許範圍括號線 (-8.5 to 19.5) -->
+            <line class="a" x1="55" y1="138" x2="455" y2="138" stroke-dasharray="4 3"/>
+            <line class="a" x1="55" y1="115" x2="55" y2="142"/>
+            <line class="a" x1="455" y1="115" x2="455" y2="142"/>
+            <text class="s" x="55" y="156" text-anchor="middle">-8.5 (下限)</text>
+            <text class="s" x="455" y="156" text-anchor="middle">19.5 (上限)</text>
+            <text class="s" x="255" y="175" text-anchor="middle">允許伸展範圍 (-8.5, 19.5)</text>
+
+            <!-- 映射公式 x = 180 + val * 14.3 -->
+            <!-- val=1 -> 194, val=2 -> 208, val=6 -> 266, val=9 -> 309, val=12 -> 352, val=25 -> 538 -->
+            <!-- 左鬚 1 to 2 -->
+            <line class="a" x1="194" y1="70" x2="208" y2="70"/>
+            <line class="a" x1="194" y1="58" x2="194" y2="82"/>
+            <!-- 箱子 Q1=2 to Q3=9 -->
+            <rect class="b c0" x="208" y="45" width="101" height="50"/>
+            <!-- 中位數 Q2=6 -->
+            <line x1="266" y1="45" x2="266" y2="95" stroke="var(--indigo)" stroke-width="2.5"/>
+            <!-- 右鬚 9 to 12 -->
+            <line class="a" x1="309" y1="70" x2="352" y2="70"/>
+            <line class="a" x1="352" y1="58" x2="352" y2="82"/>
+
+            <!-- 刻度與數值 -->
+            <text class="s" x="194" y="110" text-anchor="middle">1</text>
+            <text class="s" x="208" y="37" text-anchor="middle">Q₁=2</text>
+            <text class="s" x="266" y="37" text-anchor="middle">Q₂=6</text>
+            <text class="s" x="309" y="37" text-anchor="middle">Q₃=9</text>
+            <text class="s" x="352" y="110" text-anchor="middle">12</text>
+
+            <!-- 界外值 25 -->
+            <circle cx="538" cy="70" r="4.5" fill="var(--sakura)" stroke="var(--indigo)" stroke-width="1.5"/>
+            <text class="s" x="538" y="54" text-anchor="middle">Outlier</text>
+            <text x="538" y="110" text-anchor="middle">25</text>
+
+            <text class="s" x="273" y="18" text-anchor="middle">偏態判斷：右尾與界外值拉長 → 正偏分配</text>
+          </svg>
+          <figcaption>圖 3：講義例題箱型圖（示意圖，依原 PPT p.29–30 重繪；實際資料在允許範圍內的最大最小值為 1 與 12）</figcaption>
+        </figure>
+
+        <details class="detail-box">
+          <summary>展開細節：箱型圖例題完整計算步驟（p.29–30）</summary>
+          <div class="detail-body">
+            <p>延續 5.2 節資料：<code>1, 1, 2, 4, 5, 6, 7, 8, 9, 12, 25</code></p>
+            <ol>
+              <li>求四分位數：<code>Q₁ = 2</code>、<code>Q₂ = 6</code>、<code>Q₃ = 9</code>、<code>IQR = 9 − 2 = 7</code>。</li>
+              <li>計算允許範圍：
+                <div class="formula">下限 = Q₁ − 1.5 × IQR = 2 − 1.5 × 7 = 2 − 10.5 = -8.5
+上限 = Q₃ + 1.5 × IQR = 9 + 1.5 × 7 = 9 + 10.5 = 19.5</div>
+              </li>
+              <li>判斷界外值：資料中的 <code>25 &gt; 19.5</code>，超過上限，故 <strong>25 為界外值 (Outlier)</strong>。</li>
+              <li>決定鬚的端點：排除 25 後，在 <code>(-8.5, 19.5)</code> 內的實際最小值為 <strong>1</strong>、實際最大值為 <strong>12</strong>（注意：右鬚畫到 12，不是畫到 19.5！）。</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- 綜合比較表 -->
+      <section class="section" id="sec-compare">
+        <div class="section-head">
+          <h2>綜合比較表：測量尺度 × 次數分配形狀</h2>
+          <span class="badge-source">原 PPT p.27</span>
+        </div>
+
+        <p>原投影片 p.27 列出下表空白格供複習整合（結合集中趨勢與變異量數的選擇）：</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">測量尺度</th>
+                <th colspan="2">(趨近) 對稱分配</th>
+                <th colspan="2">偏態分配</th>
+              </tr>
+              <tr>
+                <th>集中趨勢量數</th>
+                <th>變異量數</th>
+                <th>集中趨勢量數</th>
+                <th>變異量數</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th>名義尺度</th><td>（原表留白）</td><td>?</td><td>（原表留白）</td><td>?</td></tr>
+              <tr><th>次序尺度</th><td>（原表留白）</td><td>?</td><td>（原表留白）</td><td>?</td></tr>
+              <tr><th>等距或比率尺度</th><td>（原表留白）</td><td>（原表留白）</td><td>（原表留白）</td><td>（原表留白）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="detail-box">
+          <summary>展開參考解答：依測量尺度與分配形狀選擇指標</summary>
+          <div class="detail-body">
+            <aside class="ai-note">
+              <p class="ai-note-head">
+                <span class="badge-ai">AI 補充</span>
+                <span class="ai-disclaimer">原 PPT p.27 該表為課堂留白思考題，以下為 AI 依講義原則填入之參考答案，有疑慮請依授課老師解答為準</span>
+              </p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr><th>測量尺度</th><th>對稱：集中趨勢</th><th>對稱：變異量數</th><th>偏態：集中趨勢</th><th>偏態：變異量數</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>名義尺度</th><td>眾數 (Mode)</td><td>無（無法定義距離或排序）</td><td>眾數 (Mode)</td><td>無（無法定義距離或排序）</td></tr>
+                    <tr><th>次序尺度</th><td>中位數 (Median)</td><td>IQR（可排序求分位，但無等距單位；或依課程定義不適用）</td><td>中位數 (Median)</td><td>IQR（或依課程定義不適用）</td></tr>
+                    <tr><th>等距或比率尺度</th><td>平均數 (Mean)</td><td>標準差 (SD) / 變異數</td><td>中位數 (Median)</td><td>四分位全距 (IQR)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </aside>
+          </div>
+        </details>
+      </section>
+
+      <!-- 術語表 -->
+      <section class="section" id="sec-glossary">
+        <div class="section-head">
+          <h2>術語表</h2>
+          <span class="badge-source">全份講義核心名詞</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>English</th><th>中文</th><th>完整解釋</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="en">Variability / Dispersion</td><th>變異性／分散程度</th><td>分配中分數彼此間或與集中趨勢量數之間的差異程度</td></tr>
+              <tr><td lang="en">Range</td><th>全距</th><td>資料最大值減最小值；易受極端值影響且未用到全部資料</td></tr>
+              <tr><td lang="en">Interquartile Range (IQR)</td><th>四分位全距</th><td><code>Q₃ − Q₁</code>，中間 50% 資料的全距，不受極端值影響</td></tr>
+              <tr><td lang="en">Outlier</td><th>界外值／極端值</th><td>箱型圖中超出 <code>(Q₁ − 1.5×IQR, Q₃ + 1.5×IQR)</code> 允許範圍的觀察值</td></tr>
+              <tr><td lang="en">Variance (s², σ²)</td><th>變異數</th><td>離均差平方的平均（樣本除以 <code>N−1</code>、母體除以 <code>N</code>），推論統計常用</td></tr>
+              <tr><td lang="en">Standard Deviation (s, σ)</td><th>標準差</th><td>變異數開根號，單位與原始分數相同</td></tr>
+              <tr><td lang="en">Unbiased estimator</td><th>不偏估計值</th><td>多次抽樣之樣本統計量平均值等於欲估計之母體參數</td></tr>
+              <tr><td lang="en">Degree of freedom (df)</td><th>自由度</th><td>估計母數時，樣本中能自由變化不受限制的資料個數（樣本變異數為 <code>N−1</code>）</td></tr>
+              <tr><td lang="en">Boxplot / Box-and-whiskers plot</td><th>箱型圖／盒鬚圖</th><td>以 <code>Q₁</code>、<code>Q₂</code>、<code>Q₃</code>、允許範圍內極值端點與界外值呈現分配與偏態的圖形</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 考前必背 -->
+      <section class="section must-know" id="sec-must-know">
+        <div class="section-head">
+          <h2>考前必背<span class="seal">必背</span></h2>
+          <span class="badge-source">核心考點</span>
+        </div>
+        <ol>
+          <li><strong>集中趨勢相同不等於變異相同</strong>：兩組平均數皆為 0，分散程度仍可能差很多。</li>
+          <li><strong>離均差總和永遠為 0</strong>（<code>Σ(Xᵢ − X̄) = 0</code>），因此不能直接拿離均差的平均衡量變異。</li>
+          <li><strong>偏態等距／比率資料選 IQR</strong>：<code>IQR = Q₃ − Q₁</code> 是講義中唯一不受極端值影響的變異指標。</li>
+          <li><strong>樣本變異數與標準差要除以 <code>N − 1</code></strong>：為了成為母體變異數的<strong>不偏估計值</strong>（除以 <code>N</code> 會低估），其中 <code>N − 1</code> 即自由度。</li>
+          <li><strong>標準差單位與原分數相同</strong>；變異數則用於假設檢定（如 ANOVA），兩者皆用到所有資料且皆易受極端值影響。</li>
+          <li><strong>箱型圖鬚的端點</strong>是「<strong>實際資料在 <code>(Q₁−1.5IQR, Q₃+1.5IQR)</code> 允許範圍內的最大與最小值</strong>」，不是 1.5 倍 IQR 的界線本身。</li>
+        </ol>
+      </section>
+
+      <!-- 自我測驗 -->
+      <section class="section quiz" id="sec-quiz">
+        <div class="section-head">
+          <h2>自我測驗</h2>
+          <span class="badge-source">先想答案，再點開核對</span>
+        </div>
+        <details>
+          <summary>Q1：為何不能直接計算「離均差的平均」作為變異量數？統計上用哪兩種方法解決？</summary>
+          <p>因為 <code>Σ(Xᵢ − X̄) = 0</code>，正負離均差相消後平均永遠為 0。解決方法為取絕對值（平均絕對離差）或取平方（變異數與標準差）。（p.14–17）</p>
+        </details>
+        <details>
+          <summary>Q2：用樣本資料估計母群變異數時，為什麼分母要除以 N−1 而不是 N？</summary>
+          <p>若除以 <code>N</code> 會低估母群變異數 <code>σ²</code>；改除以自由度 <code>N − 1</code>（因受 <code>Σ(Xᵢ − X̄) = 0</code> 限制，只有 <code>N − 1</code> 個離均差可自由變化），才是不偏估計值。（p.21–24）</p>
+        </details>
+        <details>
+          <summary>Q3：當等距或比率資料呈現嚴重偏態（有極端值）時，應選用哪一個變異量數？為什麼？</summary>
+          <p>應選用<strong>四分位全距 (IQR = Q₃ − Q₁)</strong>，因為它刪除頭尾各 25% 資料，不受極端值影響；全距、變異數與標準差都會受極端值劇烈影響。（p.7、12、25）</p>
+        </details>
+        <details>
+          <summary>Q4：已知 Q₁ = 2、Q₂ = 6、Q₃ = 9，資料最大值為 25、次大值為 12、最小值為 1，請問箱型圖的右鬚應畫到哪一個數字？</summary>
+          <p><code>IQR = 9 − 2 = 7</code>，允許上限 = <code>9 + 1.5 × 7 = 19.5</code>。因 <code>25 &gt; 19.5</code> 屬於界外值 (outlier)，故右鬚端點畫到允許範圍內的實際最大值 <strong>12</strong>。（p.29–30）</p>
+        </details>
+      </section>
+
+      <footer class="note-footer">
+        <a href="../../index.html">← 返回課程複習講義目錄</a>
+        <a href="#sec-intro">回到頂部 ↑</a>
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="../../js/notes.js"></script>
+</body>
+</html>

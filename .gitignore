@@ -1,0 +1,8 @@
+# 原始課程講義（PPT / PDF）僅留存本機，不上傳 GitHub
+source/
+
+# 常見系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
