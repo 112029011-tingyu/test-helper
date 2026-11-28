@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>流行病學 Week 09 橫斷性研究與生態相關研究｜課程複習講義</title>
+  <link rel="stylesheet" href="../../css/notes.css">
+</head>
+<body>
+  <div class="note-shell">
+
+    <aside class="toc" aria-label="章節目錄">
+      <div class="toc-head">
+        <a class="toc-back" href="../../index.html">← 返回目錄</a>
+        <p class="toc-course">流行病學・Week 09</p>
+      </div>
+      <div class="toc-actions">
+        <button id="toggle-all-details" class="btn-toggle" type="button" aria-expanded="false">全部展開細節</button>
+      </div>
+      <p class="toc-title">章節目錄</p>
+      <ul class="toc-list">
+        <li><a href="#sec-goals">本週學習目標</a></li>
+        <li><a href="#sec-cs-def">一、橫斷性研究定義、種類與時序</a></li>
+        <li><a href="#sec-cs-exec">二、橫斷研究執行、P=I×D 與方法</a></li>
+        <li><a href="#sec-cs-cases">三、橫斷研究範例、例外因果與優缺點</a></li>
+        <li><a href="#sec-eco-def">四、生態相關研究定義與型式</a></li>
+        <li><a href="#sec-eco-fallacy">五、生態誤謬、原子誤謬與作業 1</a></li>
+        <li><a href="#sec-eco-eval">六、生態研究實例、優點與限制</a></li>
+        <li><a href="#sec-compare">綜合比較：橫斷 vs 生態</a></li>
+        <li><a href="#sec-glossary">術語表</a></li>
+        <li><a href="#sec-must-know">考前必背</a></li>
+        <li><a href="#sec-quiz">自我測驗</a></li>
+      </ul>
+    </aside>
+
+    <main class="note-main">
+      <header class="note-header">
+        <div class="titles">
+          <p class="eyebrow">Epidemiology・Week 09</p>
+          <h1>Week 09:橫斷性研究與生態相關研究</h1>
+          <p class="sub">單元十一 Cross-sectional Study（盛行率研究）＋ 單元十二 Ecological Study（生態誤謬）</p>
+          <p class="meta">授課教師：公共衛生學系 王姿乃教授（公衛系三年級）・個人學習筆記，非官方教材</p>
+        </div>
+        <p class="course">流行病學 (Epidemiology)</p>
+      </header>
+
+      <!-- 學習目標 -->
+      <section class="section" id="sec-goals">
+        <div class="section-head">
+          <h2>本週學習目標</h2>
+          <span class="badge-source">原 PPT p.1–2、26–27</span>
+        </div>
+        <ul>
+          <li><strong>單元十一・橫斷性研究 (Cross-sectional study)</strong>：11-1 定義與抽樣種類 → 11-2 實務範例 → 11-3 設計與執行（普查 vs 抽樣） → 11-4 優缺點。</li>
+          <li><strong>單元十二・生態相關研究 (Ecological study)</strong>：12-1 定義 → 12-2 兩種研究型式 → 12-3 生態誤謬與原子誤謬 → 12-4 實例分析 → 12-5 優點與限制。</li>
+        </ul>
+      </section>
+
+      <!-- 一、橫斷性研究定義、種類與時序 -->
+      <section class="section" id="sec-cs-def">
+        <div class="section-head">
+          <h2>一、橫斷性研究定義、種類與時序</h2>
+          <span class="badge-source">原 PPT p.3–7</span>
+        </div>
+
+        <ul>
+          <li><strong>核心定義 (p.3)</strong>：又稱為<strong>盛行率研究 (Prevalence study)</strong>。在<strong>一個特定時間點上</strong>（通常是數天），對研究樣本中的「<strong>每一個人</strong>」幾乎同時測量疾病是否存在與暴露因素是否存在。</li>
+          <li><strong>測量單位與指標 (p.3、p.5)</strong>：以<strong>個人</strong>有無疾病、個人有無暴露為測量單位（不是以族群為單位）；因為測量短時間內的疾病現況，得到的指標是<strong>盛行率 (Prevalence)</strong>，<strong>不是發生率 (Incidence)</strong>，且樣本包含新舊病例（p.7）。</li>
+          <li><strong>最大限制 (p.5、p.7)</strong>：因與果同時收集、沒有追蹤新個案也沒有回溯暴露史，導致<strong>時序性未明</strong>，且通常<strong>無法區分該因子究竟是「病因」還是「預後因子 (Prognostic factor)」</strong>。</li>
+        </ul>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>選樣種類 (p.4)</th><th>抽樣方式與比較方向</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>1. 按暴露狀況選擇<br>(Fixed-exposure sampling)</th>
+                <td>依族群暴露狀況（暴露組 vs 非暴露組）各選一組樣本，比較兩組<strong>疾病盛行情形</strong>。</td>
+              </tr>
+              <tr>
+                <th>2. 按疾病狀況選擇<br>(Fixed-disease sampling)</th>
+                <td>依族群疾病狀況（有病 vs 沒病）各選一組樣本，比較兩組<strong>暴露情形</strong>。</td>
+              </tr>
+              <tr>
+                <th>3. 不固定暴露或疾病<br>(Nonfixed sampling)</th>
+                <td>兩者皆不預先限制（例如從族群中選取一個隨機或具有代表性的樣本，同時調查兩者）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 155" role="img" aria-label="橫斷性研究時間軸流程：所有測量皆在現在同一時間點完成">
+            <defs>
+              <marker id="ah-cs-time" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <line class="a" x1="25" y1="26" x2="535" y2="26"/>
+            <text class="s" x="85" y="18" text-anchor="middle">過去（未回溯）</text>
+            <text x="280" y="18" text-anchor="middle" font-weight="600">現在（單一時間點）</text>
+            <text class="s" x="475" y="18" text-anchor="middle">未來（未追蹤）</text>
+
+            <rect class="b c0" x="40" y="55" width="108" height="44" rx="4"/>
+            <text class="s" x="94" y="81" text-anchor="middle">選定研究族群</text>
+            <line class="a" x1="148" y1="77" x2="176" y2="77" marker-end="url(#ah-cs-time)"/>
+
+            <rect class="b c0" x="180" y="55" width="108" height="44" rx="4"/>
+            <text class="s" x="234" y="81" text-anchor="middle">隨機選取樣本</text>
+            <line class="a" x1="288" y1="77" x2="316" y2="77" marker-end="url(#ah-cs-time)"/>
+
+            <rect class="b hl" x="320" y="55" width="205" height="44" rx="4"/>
+            <text class="s" x="422.5" y="73" text-anchor="middle">同時收集暴露狀況 ＋ 觀察疾病狀況</text>
+            <text class="s" x="422.5" y="90" text-anchor="middle">→ 比較盛行率 P_a vs P_b</text>
+
+            <text class="s" x="280" y="132" text-anchor="middle">因與果在同一時間點收集 → 無法判定因果時序（且含新舊病例）</text>
+          </svg>
+          <figcaption>圖 1：橫斷性研究設計與時間軸示意圖（示意圖，依原 PPT p.5–6 重繪）</figcaption>
+        </figure>
+      </section>
+
+      <!-- 二、執行、P=I×D 與方法 -->
+      <section class="section" id="sec-cs-exec">
+        <div class="section-head">
+          <h2>二、橫斷研究執行、<code>P = I × D</code> 與研究方法</h2>
+          <span class="badge-source">原 PPT p.8–12</span>
+        </div>
+
+        <h3>1. 執行步驟與為什麼 <code>P = I × D</code> 會混淆因果？</h3>
+        <ul>
+          <li><strong>執行四步驟 (p.9)</strong>：
+            <ol>
+              <li>選擇具代表性且數目合適的研究對象（研究族群選定 → 樣本數估計 → 抽樣）。</li>
+              <li>進行<strong>先驅性評估 (Pilot study)</strong>。</li>
+              <li>調查訪視，收集健康事件、暴露因素及干擾因素（駐站研究、家戶訪視、電話調查、郵寄問卷）。</li>
+              <li>統計分析。</li>
+            </ol>
+          </li>
+          <li><strong>時序難題與 <code>P = I × D</code> (p.8、p.10)</strong>：當橫斷研究發現某暴露與疾病有統計相關（例如血清膽固醇濃度與疾病相關），因為測量到的只是<strong>盛行率 (P)</strong>，而 <code>P = I × D</code>（發生率 × 患病期間），該暴露因子可能有兩種截然不同的角色：
+            <ul>
+              <li><strong>危險因子</strong>：提高疾病發生率 <code>I</code>，使盛行率 <code>P</code> 上升。</li>
+              <li><strong>預後因子</strong>：阻滯患者痊癒或延長患者存活，拉長患病期間 <code>D</code>，同樣使盛行率 <code>P</code> 上升！</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>2. 普查 vs 抽樣調查</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>方法</th><th>定義</th><th>主要用途</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>普查<br>(Census, p.11)</th>
+                <td>特定時間對特定範圍人群進行<strong>全面調查</strong>（通常 1–2 天至 1–2 個月）。</td>
+                <td>① 瞭解某病或危險因素基本分布；② 瞭解人群健康水平或生長發育現況；③ 建立生理指標或生物學檢驗標準；④ 早期發現病人。</td>
+              </tr>
+              <tr>
+                <th>抽樣調查<br>(Sampling survey, p.12)</th>
+                <td>用人群中有代表性的樣本估計母全體情況（「<strong>以少窺多，以小測大</strong>」）。</td>
+                <td>① 描述健康事件人時地分布；② 研究疾病相關因素；③ 制定醫療與預防措施依據；④ 衡量地區醫療衛生水平；⑤ 用於衛生標準檢驗；⑥ 衡量訊息與資料質量。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 三、範例、例外因果與優缺點 -->
+      <section class="section" id="sec-cs-cases">
+        <div class="section-head">
+          <h2>三、橫斷研究範例、例外可推論情況與優缺點</h2>
+          <span class="badge-source">原 PPT p.13–19、25</span>
+        </div>
+
+        <ul>
+          <li><strong>原則上不適合作因果探討，但有三種例外情況可推論因果 (p.16–17)</strong>：
+            <ol>
+              <li><strong>先天恆定的遺傳因素</strong>：如基因型、血型（與生俱來，不會因後來發病而改變）。</li>
+              <li><strong>幼年獲得的恆定後天特徵</strong>：如 B 型肝炎帶原狀態（因成年後才成為帶原者之比率很低）。</li>
+              <li><strong>潛伏期很短的疾病／事件</strong>：如食物中毒事件、急性傳染病、意外災害的病因探討。</li>
+            </ol>
+          </li>
+        </ul>
+
+        <details class="detail-box">
+          <summary>展開細節：農場主人體力勞動範例（p.13–14）、CDC B 肝調查（p.15）與優缺點清單（p.18–19）</summary>
+          <div class="detail-body">
+            <p><strong>【範例 1】179 名農場主人（40–74 歲白人男性）體力勞動程度與冠心症盛行率（p.13–14）</strong></p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>工作勞動程度</th><th>受訪者樣本數</th><th>罹患冠心症人數</th><th>冠心症盛行率</th><th>年齡標準化冠心症盛行率</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>低度體力勞動</th><td>89</td><td>14</td><td>157.2 / 1,000</td><td>126 / 1,000</td></tr>
+                  <tr><th>高度體力勞動</th><td>90</td><td>3</td><td>33.3 / 1,000</td><td>36 / 1,000</td></tr>
+                  <tr><th>合計</th><td>179</td><td>17</td><td>95.0 / 100（註）</td><td>87 / 1,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="meta">註：原 PPT p.13 合計欄印為 <code>95.0/100</code>（實際 <code>17/179 ≈ 95.0/1,000</code>）。</p>
+            <p><strong>判讀結論 (p.14)</strong>：<strong>不能推論</strong>「高度體力勞動可降低心臟病風險」。因為暴露與疾病幾乎同時測量，只算得出點盛行率、算不出發生率，無從判定「是勞動保護心臟」還是「原本就有心臟病的人無法從事高度勞動」。</p>
+
+            <p><strong>【範例 2】CDC 研究計劃：台灣地區國小一及國中一年級學生 B 肝帶原盛行率調查（p.15）</strong></p>
+            <p>研究目的：① 瞭解 6 歲兒童 B 肝病毒感染情形；② 瞭解不同地理分布之感染差異；③ 瞭解 B 肝預防注射前後感染率與帶原率減少程度。</p>
+
+            <p><strong>【描述性流行病學／橫斷性研究優缺點】（p.18–19）</strong></p>
+            <ul>
+              <li><strong>優點</strong>：① 快速（通常只需一次調查）；② 經濟；③ 提供預防保健與衛生政策參考；④ 產生相關 (association)，提供假說擬定。</li>
+              <li><strong>缺點</strong>：① 無法辨證因果關係；② 不適於稀有疾病之探討；③ 無法預測疾病之發生及辨認危險因子。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 四、生態相關研究定義與型式 -->
+      <section class="section" id="sec-eco-def">
+        <div class="section-head">
+          <h2>四、生態相關研究定義與型式</h2>
+          <span class="badge-source">原 PPT p.26–29</span>
+        </div>
+
+        <ul>
+          <li><strong>核心定義 (p.28)</strong>：生態研究 (Ecological study) 的<strong>最小分析單位為「一群人」</strong>的暴露與疾病（觀察單位通常是某個地區或某個時段），而<strong>沒有</strong>這群人當中每一個人的暴露與疾病資訊。
+            <ul>
+              <li><em>例</em>：比較 30 個國家的平均脂肪攝取量與這 30 個國家癌症死亡率之間的相關性。</li>
+            </ul>
+          </li>
+          <li><strong>兩種研究型式 (p.29)</strong>：
+            <ol>
+              <li><strong>疾病在地區或時間的分佈</strong>：描述癌症發生率或死亡率隨年代或地理區域變化的趨勢，據以提出發生或預後因子。</li>
+              <li><strong>疾病與某特定因子的相關性探討</strong>：例如比較 30 國平均每人脂肪攝取量與冠心症死亡率；或探討某地區長期空氣污染物平均濃度與當地居民呼吸道疾病住院發生率長期趨勢之生態相關。</li>
+            </ol>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 五、生態誤謬、原子誤謬與作業 1 -->
+      <section class="section" id="sec-eco-fallacy">
+        <div class="section-head">
+          <h2>五、生態誤謬、原子誤謬與作業 1 實作解析</h2>
+          <span class="badge-source">原 PPT p.20–24、30–33</span>
+        </div>
+
+        <ul>
+          <li><strong>生態誤謬／團體誤謬 (Ecological fallacy / Aggregative fallacy) (p.30)</strong>：將<strong>團體屬性</strong>的相關推論至<strong>個體屬性</strong>的相關所產生的錯誤。</li>
+          <li><strong>原子誤謬 (Atomistic fallacy) (p.30)</strong>：相反方向——將<strong>個體屬性</strong>的相關推論至<strong>團體屬性</strong>的相關所產生的錯誤（在個人或小區位看到的相關，在地區或國際大層次可能不存在）。</li>
+          <li><strong>大區位看到相關、小區位卻驗證不到的兩個原因 (p.31)</strong>：
+            <ol>
+              <li>大區位觀察到的相關本來就屬於<strong>假相關</strong>，兩者無因果必然性。</li>
+              <li>大區位的相關確實存在，但該危險因子在小區位層次分布的<strong>同質性 (Homogeneity) 甚高</strong>，因缺乏組內變異而看不出相關。</li>
+            </ol>
+          </li>
+        </ul>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 190" role="img" aria-label="生態研究社區層次高度相關與個體層次無顯著相關對比示意圖">
+            <!-- 左圖：社區層次 -->
+            <text x="135" y="18" text-anchor="middle" font-weight="600">社區層次分析 (Group)</text>
+            <line class="a" x1="35" y1="155" x2="245" y2="155"/>
+            <line class="a" x1="35" y1="155" x2="35" y2="30"/>
+            <line x1="45" y1="145" x2="230" y2="45" stroke="var(--indigo)" stroke-width="1.8"/>
+            <circle class="b" cx="62" cy="136" r="10"/>
+            <circle class="b" cx="92" cy="118" r="10"/>
+            <circle class="b" cx="122" cy="108" r="10"/>
+            <circle class="b hl" cx="145" cy="92" r="10"/>
+            <circle class="b" cx="176" cy="74" r="10"/>
+            <circle class="b" cx="212" cy="54" r="10"/>
+            <text class="s" x="195" y="138" text-anchor="middle">r² = 0.88, p &lt; 0.001</text>
+
+            <!-- 箭頭放大 -->
+            <line class="a" x1="255" y1="92" x2="305" y2="92"/>
+            <text class="s" x="280" y="83" text-anchor="middle">拆開單一</text>
+            <text class="s" x="280" y="108" text-anchor="middle">社區看個體</text>
+
+            <!-- 右圖：個體層次 -->
+            <text x="425" y="18" text-anchor="middle" font-weight="600">個體層次分析 (Individual)</text>
+            <line class="a" x1="325" y1="155" x2="535" y2="155"/>
+            <line class="a" x1="325" y1="155" x2="325" y2="30"/>
+            <circle class="b hl" cx="425" cy="92" r="46"/>
+            <circle cx="405" cy="78" r="3.5" fill="var(--indigo)"/>
+            <circle cx="430" cy="68" r="3.5" fill="var(--indigo)"/>
+            <circle cx="448" cy="84" r="3.5" fill="var(--indigo)"/>
+            <circle cx="412" cy="106" r="3.5" fill="var(--indigo)"/>
+            <circle cx="438" cy="114" r="3.5" fill="var(--indigo)"/>
+            <circle cx="395" cy="92" r="3.5" fill="var(--indigo)"/>
+            <text class="s" x="425" y="174" text-anchor="middle">r² = 0.08, p &gt; 0.05（原本社區相關可能是生態謬誤）</text>
+          </svg>
+          <figcaption>圖 2：群體層次相關 vs 個體層次分析反轉示意圖（示意圖，依原 PPT p.32–33 重繪）</figcaption>
+        </figure>
+
+        <details class="detail-box">
+          <summary>展開細節：【作業 1】五地區 5,000 人喝酒與氣喘——生態研究 vs 橫斷研究結果反轉（p.20–24）</summary>
+          <div class="detail-body">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>地區</th>
+                    <th>喝酒（有病／無病）</th>
+                    <th>不喝酒（有病／無病）</th>
+                    <th>地區喝酒率 vs 氣喘盛行率<br>（生態層次）</th>
+                    <th>喝酒得病率 vs 不喝酒得病率<br>（個體橫斷層次 PR）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th>A</th><td>10 / 90</td><td>90 / 810</td><td>10% vs 10%</td><td><code>10/100 = 0.10</code> vs <code>90/900 = 0.10</code> → <strong>PR = 1</strong></td></tr>
+                  <tr><th>B</th><td>45 / 255</td><td>105 / 595</td><td>30% vs 15%</td><td><code>45/300 = 0.15</code> vs <code>105/600 = 0.15</code> → <strong>PR = 1</strong></td></tr>
+                  <tr><th>C</th><td>100 / 400</td><td>100 / 400</td><td>50% vs 20%</td><td><code>100/500 = 0.20</code> vs <code>100/500 = 0.20</code> → <strong>PR = 1</strong></td></tr>
+                  <tr><th>D</th><td>175 / 525</td><td>75 / 225</td><td>70% vs 25%</td><td><code>175/700 = 0.25</code> vs <code>75/300 = 0.25</code> → <strong>PR = 1</strong>（註）</td></tr>
+                  <tr><th>E</th><td>270 / 630</td><td>30 / 70</td><td>90% vs 30%</td><td><code>270/900 = 0.30</code> vs <code>30/100 = 0.30</code> → <strong>PR = 1</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="meta">註：原 PPT p.24 D 區不喝酒分母印為 <code>75/200=0.25</code>，依上方表格實際不喝酒總數為 <code>75+225=300</code>（<code>75/300=0.25</code>）。</p>
+            <ul>
+              <li><strong>題 1 &amp; 題 2 (p.21–22)</strong>：若用各地區「喝酒率」與「氣喘盛行率」做相關分析，相關係數高達 <code>100% (p &lt; 0.001)</code> → 屬於<strong>生態相關研究</strong>；<strong>不能</strong>推論喝酒者易得氣喘，因為可能有<strong>生態謬誤</strong>（選 A）。</li>
+              <li><strong>題 3 (p.23–24)</strong>：改用各社區盛行率比 (Prevalence Ratio) 做橫斷性個體分析，每個社區喝與不喝的得病率完全一樣（<code>PR = 1</code>），結論是<strong>喝酒與氣喘無顯著相關</strong>。原因在於 A→E 五個地區同時有其他社區差異（例如地區性環境干擾因子）讓兩項比率同步升高，並不是個人喝酒造成氣喘。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 六、實例、優點與限制 -->
+      <section class="section" id="sec-eco-eval">
+        <div class="section-head">
+          <h2>六、生態研究實例、優點與限制</h2>
+          <span class="badge-source">原 PPT p.34–40</span>
+        </div>
+
+        <h3>1. 五大優點 (p.36–37)</h3>
+        <ul>
+          <li><strong>一、省時、省錢、省人力</strong>：常應用常規資料或現成統計資料進行研究。</li>
+          <li><strong>二、某些問題只能用或優於其他方法</strong>：(1) 空氣污染與肺癌（個人暴露難以精確測量）；(2) 脂肪攝取與乳癌（單一族群內同質性高、變異範圍太小，跨群體才看得出差異）。</li>
+          <li><strong>三、評價族群干預措施</strong>：有些政策或介入措施需要從族群水平而非個人評價。</li>
+          <li><strong>四、提出病因線索</strong>：對病因未明疾病可快速探索方向。</li>
+          <li><strong>五、社區研究起點</strong>：常先以發病率、死亡率（疾病登記）與煙酒等人口產品消耗數據切入。</li>
+        </ul>
+
+        <h3>2. 五大限制 (p.38–39)</h3>
+        <ul>
+          <li><strong>1. 生態學謬誤 (Ecological fallacy / bias)</strong>：最大缺點，群體分析結果與個體真實情形不符。</li>
+          <li><strong>2. 缺乏控制潛在干擾因子的能力</strong>：如 1960–2000 國家每日豬肉攝取量與乳癌死亡率正相關，無法利用群體資料分離蔬菜攝入少或高社經地位的影響。</li>
+          <li><strong>3. 共線性問題 (Collinearity)</strong>：社會人口學與環境因子常彼此高度相關，影響暴露與疾病相關的正確判斷。</li>
+          <li><strong>4. 因果關係有時難以確定</strong>。</li>
+          <li><strong>5. 二手資料準確性較低</strong>：常使用二手常規資料 (Secondary data)，疾病或暴露的測量精確度相對較低。</li>
+        </ul>
+
+        <div class="ref-ppt">
+          <span class="ref-ppt-tag">[建議回看原 PPT p.35]</span>
+          <span>1960 年美國各州每人每年平均菸草消耗量 vs 冠心症死亡率散佈圖：各州整體呈正斜率相關（但仍有 NV、DC 菸草消耗高而死亡率較低等例外），因屬各州彙總數據，同樣無法直接推論個人抽菸導致冠心症。</span>
+        </div>
+
+        <details class="detail-box">
+          <summary>展開細節：鄉鎮飲水含砷生態相關表（p.34）與國考題（p.25、p.40）</summary>
+          <div class="detail-body">
+            <p><strong>【實例】各鄉鎮飲水含砷濃度與疾病死亡率生態相關係數（p.34）</strong></p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>疾病別</th><th>男性相關係數 (P-value)</th><th>女性相關係數 (P-value)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>糖尿病</th><td>0.12 (p = 0.45)</td><td>0.09 (p = 0.78)</td></tr>
+                  <tr><th>高血壓</th><td>0.07 (p = 0.81)</td><td>0.14 (p = 0.39)</td></tr>
+                  <tr><th>膀胱癌</th><td>0.38 (p &lt; 0.05)（原表印 p0.05）</td><td>0.42 (p &lt; 0.05)</td></tr>
+                  <tr><th>皮膚癌</th><td>0.31 (p &lt; 0.05)</td><td>0.29 (p &lt; 0.05)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>問題</strong>：是否可直接推論飲水含砷量導致癌症？→ <strong>不可直接推論</strong>（生態研究只看鄉鎮平均濃度與死亡率，未確認喝含砷水者與得癌症者為同一人，亦未控制其他干擾因子與時序）。</p>
+
+            <p><strong>【歷屆公衛核心測驗】</strong></p>
+            <ul>
+              <li><strong>98 年第 26 題 (p.25)</strong>：針對飲用水供應不同的三個鄉鎮居民調查霍亂弧菌感染率並比較 → <strong>(A) 橫斷性研究</strong>。</li>
+              <li><strong>99 年測驗 (p.40)</strong>：比較 20 個實施 Needle Exchange Program 城市與 14 個未實施城市居民之 HIV 盛行率下降率 → 推論時必須注意 <strong>(C) 生態謬誤</strong>。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- 綜合比較表 -->
+      <section class="section" id="sec-compare">
+        <div class="section-head">
+          <h2>綜合比較：橫斷性研究 vs 生態相關研究</h2>
+          <span class="badge-source">單元十一 &amp; 十二總整</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>比較維度</th><th>橫斷性研究 (Cross-sectional)</th><th>生態相關研究 (Ecological)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>最小分析單位</th><td><strong>個人</strong>（每個人有無暴露、有無疾病）</td><td><strong>一群人／地區／時段</strong>（群體平均或比例）</td></tr>
+              <tr><th>主要指標</th><td>點盛行率 (Prevalence)、盛行率比 (PR)</td><td>群體間相關係數 (<code>r</code>、<code>r²</code>) 與趨勢比較</td></tr>
+              <tr><th>能否算發生率</th><td>不能（僅含新舊病例現況）</td><td>通常僅依常規登記資料，無法對應個體發生</td></tr>
+              <tr><th>代表性限制</th><td><strong>時序性未明</strong>、分不清病因或預後因子</td><td><strong>生態謬誤</strong>、無法控制干擾因子、共線性</td></tr>
+              <tr><th>共同優點</th><td>快速、經濟、可提供病因假說與衛生政策參考</td><td>省時省錢、可評估族群政策與大尺度暴露（如空污）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 術語表 -->
+      <section class="section" id="sec-glossary">
+        <div class="section-head">
+          <h2>術語表</h2>
+          <span class="badge-source">全份講義核心名詞</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>English</th><th>中文</th><th>完整解釋</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="en">Cross-sectional / Prevalence study</td><th>橫斷性研究／盛行率研究</th><td>在特定單一時間點同時測量個體暴露與疾病狀態的研究，得到盛行率</td></tr>
+              <tr><td lang="en">Fixed-exposure / Fixed-disease / Nonfixed sampling</td><th>依暴露／依疾病／不固定選樣</th><td>橫斷研究三種取樣策略，分別依暴露、疾病或隨機代表性抽取樣本</td></tr>
+              <tr><td lang="en">Prognostic factor</td><th>預後因子</th><td>影響疾病痊癒速度或存活時間（即影響患病期間 D）的因子</td></tr>
+              <tr><td lang="en">Census / Sampling survey</td><th>普查／抽樣調查</th><td>普查為全面調查；抽樣調查為以代表性樣本估計母體情況</td></tr>
+              <tr><td lang="en">Ecological study</td><th>生態相關研究</th><td>以一群人（地區或時段）為最小分析單位的相關性或趨勢研究</td></tr>
+              <tr><td lang="en">Ecological / Aggregative fallacy</td><th>生態誤謬／團體誤謬</th><td>將群體層次的相關錯誤推論至個體層次</td></tr>
+              <tr><td lang="en">Atomistic fallacy</td><th>原子誤謬</th><td>將個體層次的相關錯誤推論至群體層次</td></tr>
+              <tr><td lang="en">Collinearity</td><th>共線性</th><td>環境或社會人口學因子間彼此高度相關，導致難以分離個別效應</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 考前必背 -->
+      <section class="section must-know" id="sec-must-know">
+        <div class="section-head">
+          <h2>考前必背<span class="seal">必背</span></h2>
+          <span class="badge-source">核心考點</span>
+        </div>
+        <ol>
+          <li><strong>橫斷性研究測量單位是「個人」</strong>，得到的是<strong>盛行率</strong>而非發生率；最大缺點是<strong>因果時序未明</strong>，分不清是危險因子還是預後因子（<code>P = I × D</code>）。</li>
+          <li>橫斷研究可推論因果的三例外：<strong>先天遺傳因子（血型／基因）</strong>、<strong>幼年獲得恆定特徵（如 B 肝帶原）</strong>、<strong>短潛伏期急性事件（食物中毒）</strong>。</li>
+          <li><strong>生態研究最小分析單位是「一群人（地區／時段）」</strong>；當題目給各城市／各國家平均比率去算相關時，就是生態研究，最大風險是<strong>生態謬誤</strong>。</li>
+          <li><strong>團體 → 個體錯推</strong>＝<strong>生態／團體誤謬</strong>；<strong>個體 → 團體錯推</strong>＝<strong>原子誤謬</strong>。</li>
+          <li>作業 1 經典結論：群體層次相關係數 100%（<code>p &lt; 0.001</code>），拆回各社區個體看 <code>PR</code> 卻全等於 <code>1</code>——典型<strong>生態謬誤</strong>。</li>
+        </ol>
+      </section>
+
+      <!-- 自我測驗 -->
+      <section class="section quiz" id="sec-quiz">
+        <div class="section-head">
+          <h2>自我測驗</h2>
+          <span class="badge-source">先想答案，再點開核對</span>
+        </div>
+        <details>
+          <summary>Q1：為什麼橫斷性研究通常無法區分某暴露因子是「病因」還是「預後因子」？</summary>
+          <p>因為橫斷性研究同時測量暴露與疾病（含新舊病例），測得的是盛行率 <code>P = I × D</code>。暴露與疾病正相關，可能是該因子增加發生率 <code>I</code>（病因），也可能是延長患者存活或阻滯痊癒而拉長患病期 <code>D</code>（預後因子）。（p.7、10）</p>
+        </details>
+        <details>
+          <summary>Q2：橫斷性研究在什麼情況下，仍然可以進行因果關係推論？（舉出三類）</summary>
+          <p>① 與生俱來恆定不變的遺傳因素（基因型、血型）；② 幼年獲得且成年後少有變動的恆定特徵（如 B 型肝炎帶原）；③ 潛伏期很短的急性事件（食物中毒、急性傳染病、意外災害）。（p.17）</p>
+        </details>
+        <details>
+          <summary>Q3：大區位層次觀察到顯著相關，為什麼在小區位或個體層次卻可能驗證不到？</summary>
+          <p>有兩個理由：① 大區位看到的本來就是無因果必然性的假相關；② 該危險因子在小區位層次分布的<strong>同質性 (homogeneity) 甚高</strong>，組內變異不足而看不出相關。（p.31）</p>
+        </details>
+        <details>
+          <summary>Q4：作業 1 中，五地區喝酒率與氣喘盛行率相關高達 100%，但分社區算個體盛行率比 (PR) 卻全是 1，這是什麼現象？</summary>
+          <p><strong>生態謬誤 (Ecological fallacy)</strong>。在群體層次呈現高度正相關，但推論到個人是否喝酒與氣喘時並無關聯。（p.20–24）</p>
+        </details>
+      </section>
+
+      <footer class="note-footer">
+        <a href="../../index.html">← 返回課程複習講義目錄</a>
+        <a href="#sec-goals">回到頂部 ↑</a>
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="../../js/notes.js"></script>
+</body>
+</html>
